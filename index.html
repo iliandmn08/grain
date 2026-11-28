@@ -21,7 +21,7 @@ body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased
 .hdr b{font-size:21px;font-weight:800}
 .hdr b i,.brand i{font-style:normal;color:var(--green)}
 .num{position:absolute;right:46px;bottom:26px;font-size:13px;color:var(--muted);z-index:5;font-variant-numeric:tabular-nums}
-.who{position:absolute;right:110px;bottom:26px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5d7a6a;z-index:5;font-weight:700}
+.who{position:absolute;right:96px;bottom:26px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5d7a6a;z-index:5;font-weight:700}
 .bar{position:absolute;left:0;bottom:0;height:3px;background:var(--green);z-index:6;transition:width .6s}
 .slide{position:absolute;inset:0;padding:104px 58px 50px;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s}
 .slide.on{opacity:1;visibility:visible;transition:opacity .7s}
@@ -33,10 +33,10 @@ h1{font-size:46px;font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 28px}
 .ico{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;flex:none}
 .cols{display:grid;gap:18px}
-.k{font-size:17px;color:var(--muted);line-height:1.45}
+.k{font-size:18.5px;color:#c4d1c9;line-height:1.45}
 .k b{color:var(--ink)}
 .big{font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
-.foot{position:absolute;left:58px;right:58px;bottom:34px;font-size:13px;color:var(--muted)}
+.foot{position:absolute;left:58px;right:250px;bottom:30px;font-size:14px;color:#b4c4ba}
 .green{color:var(--green)}.blue{color:var(--blue)}.yellow{color:var(--yellow)}.red{color:var(--red)}
 .title-wrap{height:100%;display:flex;flex-direction:column;justify-content:center;max-width:640px}
 .brand{font-size:132px;font-weight:800;letter-spacing:-.045em;line-height:.95}
@@ -116,7 +116,7 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0 9px;font-size:16p
 .yr{display:flex;align-items:flex-end;gap:8px;flex:1;position:relative;height:100%}
 .yr .b{flex:1;border-radius:8px 8px 0 0;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1);position:relative}
 .yr .b span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:800;white-space:nowrap}
-.yr .rev{background:var(--green)}.yr .cost{background:#f08a7a}
+.yr .rev{background:var(--green)}.yr .cost{background:#5b6f63}
 .yr label{position:absolute;bottom:-28px;left:0;right:0;text-align:center;font-size:14px;color:var(--muted)}
 .kpi{display:grid;gap:12px}
 .kpi .card{display:flex;align-items:center;gap:16px;padding:16px 20px}
@@ -134,7 +134,7 @@ table.cmp{width:100%;border-collapse:separate;border-spacing:0 9px;font-size:16p
 .solphone{display:flex;justify-content:center;align-items:center}
 .solphone img{height:470px;filter:drop-shadow(0 24px 50px rgba(0,0,0,.55))}
 .teamc{text-align:center;min-height:250px}.teamc .av{width:84px;height:84px;font-size:34px;margin:0 auto 14px}.teamc h3{font-size:28px}.teamc .role{font-weight:800;letter-spacing:.1em;margin:4px 0 12px;font-size:14px}
-.risk{display:grid;grid-template-columns:44px 230px 1fr;gap:14px;align-items:center;padding:13px 18px}
+.risk{display:grid;grid-template-columns:44px 210px 1fr;gap:14px;align-items:center;padding:13px 18px}
 .risk .ico{width:44px;height:44px;font-size:20px}
 .risk b{font-size:17px}
 .close{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -210,12 +210,12 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:
  <!-- 3 EXEC SUMMARY -->
  <section class="slide" data-who="Aryan" data-glow="-200,250,800,-150">
   <div class="eyebrow" data-d="1">Executive summary</div>
-  <h1 data-d="2">grAIn <span class="g">in one slide</span></h1>
+  <h1 data-d="2">grAIn <span>in one slide</span></h1>
   <div class="sub" data-d="2">Mission: help every home grow healthy plants with less water.</div>
   <div class="exec">
    <div class="card" data-d="3"><div class="lab">Problem</div><div class="val"><span class="red">69 %</span> lost a plant to bad watering in 3 months</div></div>
    <div class="card" data-d="4"><div class="lab">Solution</div><div class="val">Watering by the forecast + a photo plant doctor</div></div>
-   <div class="card" data-d="5"><div class="lab">Market</div><div class="val"><span class="green">€170M</span> a year in Spain alone</div></div>
+   <div class="card" data-d="5"><div class="lab">Market</div><div class="val"><span class="green">€142M</span> a year in Spain alone</div></div>
    <div class="card" data-d="6"><div class="lab">Model</div><div class="val"><span class="green">€3.49</span>/month + a €99 Wi-Fi kit</div></div>
    <div class="card" data-d="7"><div class="lab">Today</div><div class="val">MVP live, 52-person survey, pilot 2027</div></div>
    <div class="card" data-d="8" style="border-color:rgba(74,222,128,.5);background:rgba(74,222,128,.08)"><div class="lab">The ask</div><div class="val"><span class="green">€375k</span> pre-seed → 48,000 users in 2029</div></div>
@@ -227,7 +227,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:
   <div class="eyebrow" data-d="1">01 · The problem</div>
   <h1 data-d="2">People water by <span class="g">habit</span>, not by <span class="g">data</span></h1>
   <div class="cols" style="grid-template-columns:repeat(3,1fr);margin-top:44px">
-   <div class="card" data-d="3" style="min-height:290px"><div class="ico" style="color:rgb(245,196,81);background:transparent;border:1px solid rgba(245,196,81,.45)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="big yellow" style="font-size:64px;margin-top:20px"><span data-count="6" data-suffix=" %">0</span></div><h3 style="font-size:22px;margin:10px 0 6px">Watering by habit</h3><div class="k">use any automatic system; the rest water on fixed days, rain or heatwave.</div></div>
+   <div class="card" data-d="3" style="min-height:360px"><div class="ico" style="color:rgb(245,196,81);background:transparent;border:1px solid rgba(245,196,81,.45)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="big yellow" style="font-size:64px;margin-top:20px"><span data-count="6" data-suffix=" %">0</span></div><h3 style="font-size:22px;margin:10px 0 6px">Watering by habit</h3><div class="k">use any automatic system; the rest water on fixed days, rain or heatwave.</div></div>
    <div class="card" data-d="4" style="min-height:290px"><div class="ico" style="color:rgb(56,189,248);background:transparent;border:1px solid rgba(56,189,248,.45)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11z"/></svg></div><div class="big blue" style="font-size:64px;margin-top:20px"><span data-count="50" data-suffix=" %">0</span></div><h3 style="font-size:22px;margin:10px 0 6px">Water wasted</h3><div class="k">of outdoor watering can be lost to overwatering. Spain lives with drought rules.</div></div>
    <div class="card" data-d="5" style="min-height:290px"><div class="ico" style="color:rgb(248,113,113);background:transparent;border:1px solid rgba(248,113,113,.45)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg></div><div class="big red" style="font-size:64px;margin-top:20px"><span data-count="42" data-suffix=" %">0</span></div><h3 style="font-size:22px;margin:10px 0 6px">No expert help</h3><div class="k">of plant owners don't know how to care for their plants. They just guess.</div></div>
   </div>
@@ -260,7 +260,7 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:
      <div class="card" data-d="4" style="display:flex;gap:18px;align-items:center;padding:20px 24px"><div class="ico" style="color:rgb(248,113,113);background:transparent;border:1px solid rgba(248,113,113,.45)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M9 7l1.5-3h3L15 7"/></svg></div><div><h3 style="font-size:22px">Plant doctor</h3><div class="k">One photo: the likely problem and what to do.</div></div></div>
     </div>
    </div>
-   <div class="solphone" data-d="5"><img src="phone-home.png" alt="grAIn app"></div>
+   <div class="solphone" data-d="5"><div style="width:250px;height:520px;border-radius:38px;background:#000;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.55)"><img src="app-today.png" alt="grAIn app, Today screen" style="width:100%;height:100%;object-fit:cover;object-position:top;border-radius:30px;display:block"></div></div>
   </div>
   <div class="pcredit">Photo: Nicole Bratt, CC BY-SA 2.0, via Wikimedia Commons</div>
  </section>
@@ -306,11 +306,11 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:
   <div class="eyebrow" data-d="1">06 · Market</div>
   <h1 data-d="2">A growing market, <span class="g">starting in Spain</span></h1>
   <div style="display:flex;gap:44px;align-items:center;margin-top:18px">
-   <div class="tam"><div class="c1" style="font-size:24px">TAM<br>$2.65B</div><div class="c2" style="font-size:22px">SAM<br>€170M/yr</div><div class="c3">SOM<br>48k users</div></div>
+   <div class="tam"><div class="c1" style="font-size:19px;padding-top:20px">TAM $2.65B</div><div class="c2" style="font-size:19px;padding-top:20px">SAM €142M/yr</div><div class="c3">SOM<br>48k users</div></div>
    <div class="cols" style="gap:12px;flex:1">
     <div class="card mrow" data-d="3"><div class="big blue" style="font-size:30px">$2.65B</div><div class="k">Global smart irrigation by 2030, <b>+10.8 % a year</b></div></div>
-    <div class="card mrow" data-d="4"><div class="big green" style="font-size:30px">5.9M</div><div class="k">Spanish homes with a garden ≈ <b>€170M a year</b> at our price</div></div>
-    <div class="card mrow" data-d="5"><div class="big yellow" style="font-size:30px">48k</div><div class="k">Our users in 2029: <b>under 1 %</b> of those homes</div></div>
+    <div class="card mrow" data-d="4"><div class="big green" style="font-size:30px">5.9M</div><div class="k">Spanish homes with a garden × €24 a year ≈ <b>€142M a year</b></div></div>
+    <div class="card mrow" data-d="5"><div class="big yellow" style="font-size:30px">48k</div><div class="k">Our active users in 2029, urban plant owners first, then gardens</div></div>
     <div class="card mrow" data-d="6"><div class="big" style="font-size:20px;color:var(--muted)">Segment</div><div class="k">Start: young urban plant owners in Madrid → then homes with a garden</div></div>
    </div>
   </div>
@@ -342,8 +342,8 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:
   <h1 data-d="2">Free to start, <span class="g">three ways</span> to earn</h1>
   <div class="price">
    <div class="card" data-d="3"><div class="k">Free</div><div class="pp">€0</div><ul><li>1 plant zone</li><li>Basic tips</li></ul></div>
-   <div class="card pop" data-d="4"><div class="badge">Main plan</div><div class="k">Premium</div><div class="pp green">€3.49</div><div class="k" style="font-size:14px">per month · or €29.99/year</div><ul><li>Weather watering</li><li>Plant doctor</li></ul><div class="share">20 % of 2029 revenue</div></div>
-   <div class="card" data-d="5"><div class="k">Wi-Fi kit</div><div class="pp">€99</div><div class="k" style="font-size:14px">once · €30 profit each</div><ul><li>Waters on its own</li><li>App + shops</li></ul><div class="share">76 % of 2029 revenue</div></div>
+   <div class="card pop" data-d="4"><div class="badge">Recurring</div><div class="k">Premium</div><div class="pp green">€3.49</div><div class="k" style="font-size:14px">per month · or €29.99/year</div><ul><li>Weather watering</li><li>Plant doctor</li></ul><div class="share">20 % of 2029 revenue</div></div>
+   <div class="card" data-d="5" style="position:relative"><div class="badge" style="background:var(--yellow)">Entry</div><div class="k">Wi-Fi kit</div><div class="pp">€99</div><div class="k" style="font-size:14px">once · €30 profit each</div><ul><li>Waters on its own</li><li>App + shops</li></ul><div class="share">76 % of 2029 revenue</div></div>
    <div class="card" data-d="6"><div class="k">Commissions</div><div class="pp">4 %</div><div class="k" style="font-size:14px">of 2029 revenue</div><ul><li>Care products</li><li>recommended by the doctor</li></ul></div>
   </div>
   <div class="foot" data-d="7" style="font-size:16px;color:var(--ink)">Price: top of the €2–3.99 band chosen most in our survey · only <b class="yellow">17 %</b> said a firm yes to the kit, so we model 4–6 % of new users buying one</div>
@@ -352,9 +352,9 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:
  <!-- 12 GO-TO-MARKET -->
  <section class="slide" data-who="Aryan" data-glow="700,-200,-200,300">
   <div class="eyebrow" data-d="1">09 · Go-to-market &amp; roadmap</div>
-  <h1 data-d="2">Build, measure, learn, <span class="g">then scale</span></h1>
+  <h1 data-d="2">Build, measure, learn, <span>then scale</span></h1>
   <div class="tl">
-   <div class="card" data-d="3"><div class="dot"></div><div class="when">SPRING 2027</div><h3>Pilot</h3><div class="k">200 gardens in Madrid, prototype kits.</div><div class="kp">Go if ≥ 25 % water saved · ≥ 5 % pay</div></div>
+   <div class="card" data-d="3"><div class="dot"></div><div class="when">SPRING 2027</div><h3>Pilot</h3><div class="k">200 gardens in Madrid, prototype kits.</div><div class="kp">Go if ≥ 25 % water saved · ≥ 40 % weekly users · ≥ 5 % pay</div></div>
    <div class="card" data-d="4"><div class="dot"></div><div class="when">JUNE 2027</div><h3>Launch</h3><div class="k">App stores, garden creators, garden centres.</div><div class="kp">6,500 users by December</div></div>
    <div class="card" data-d="5"><div class="dot"></div><div class="when">2028</div><h3>Grow</h3><div class="k">Amazon, garden-centre chains, installers.</div><div class="kp">25,000 users · 46 % organic</div></div>
    <div class="card" data-d="6"><div class="dot"></div><div class="when">2029</div><h3>Seed round</h3><div class="k">€400k after two seasons of data.</div><div class="kp">48,000 users · 3,300 paying</div></div>
@@ -365,20 +365,20 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:
  <!-- 13 TEAM -->
  <section class="slide" data-who="Ilian" data-glow="-200,-200,700,300">
   <div class="eyebrow" data-d="1">10 · Team &amp; organisation</div>
-  <h1 data-d="2">Three founders, <span class="g">every function covered</span></h1>
+  <h1 data-d="2">Three founders, <span>every function covered</span></h1>
   <div class="cols" style="grid-template-columns:repeat(3,1fr);margin-top:34px">
    <div class="card teamc" data-d="3"><div class="av" style="background:var(--blue)">M</div><h3>Matei</h3><div class="role blue">CEO · CFO</div><div class="k">Strategy, money, fundraising</div></div>
    <div class="card teamc" data-d="4"><div class="av" style="background:var(--yellow)">A</div><h3>Aryan</h3><div class="role yellow">COO · CMO</div><div class="k">Pilot, partners, growth</div></div>
    <div class="card teamc" data-d="5"><div class="av" style="background:var(--green)">I</div><h3>Ilian</h3><div class="role green">CTO · PRODUCT</div><div class="k">App, watering model, kit</div></div>
   </div>
-  <div class="foot" data-d="6" style="font-size:15px;color:var(--ink)">S.L. in Madrid · founders 75 % · advisors: an agronomist and an IoT engineer · hires: developer 2027, marketer 2029 · culture: test fast, share every number</div>
+  <div class="cols" data-d="6" style="grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px"><div class="card" style="padding:14px 18px"><div class="k"><b>Advisors:</b> an agronomist, an IoT engineer</div></div><div class="card" style="padding:14px 18px"><div class="k"><b>Hires:</b> developer 2027, marketer 2029</div></div><div class="card" style="padding:14px 18px"><div class="k"><b>S.L. in Madrid</b> · founders keep 75 %</div></div></div>
  </section>
 
  <!-- 14 P&L -->
  <section class="slide" data-who="Matei" data-glow="850,250,-150,-250">
   <div class="eyebrow" data-d="1">11 · Financial projections</div>
-  <h1 data-d="2">Fast growth, <span class="g">profitable in 2032</span></h1>
-  <div style="display:grid;grid-template-columns:1fr 330px;gap:38px;margin-top:40px;align-items:end">
+  <h1 data-d="2">First profitable months in <span class="g">May 2030</span></h1><div class="sub" data-d="2">Full-year profit from 2032 · break-even month ≈ 850 kits + 4,500 paying users</div>
+  <div style="display:grid;grid-template-columns:1fr 330px;gap:38px;margin-top:30px;align-items:end">
    <div class="chart" data-d="3">
     <div class="yr"><div class="b rev" data-h="3.5"><span>33</span></div><div class="b cost" data-h="13.3"><span>126</span></div><label>2027</label></div>
     <div class="yr"><div class="b rev" data-h="20.2"><span>192</span></div><div class="b cost" data-h="29.8"><span>283</span></div><label>2028</label></div>
@@ -393,28 +393,29 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:
     <div class="card" data-d="6"><div class="big blue">+€42k</div><div class="k">EBITDA in 2032</div></div>
    </div>
   </div>
-  <div class="foot" data-d="7">€ thousands · <span style="color:var(--green)">■</span> revenue <span style="color:#f08a7a">■</span> costs · monthly model, no VAT, after shop margins, salaries with social security · full P&amp;L, cash flow and balance sheet in appendix A2</div>
+  <div class="foot" data-d="7">€ thousands · <span style="color:var(--green)">■</span> revenue <span style="color:#5b6f63">■</span> costs · monthly model, no VAT, after shop margins, salaries with social security · full P&amp;L, cash flow and balance sheet in appendix A2</div>
  </section>
 
  <!-- 15 FUNDING -->
  <section class="slide" data-who="Matei" data-glow="-200,300,750,-150">
   <div class="eyebrow" data-d="1">12 · Funding &amp; use of funds</div>
   <h1 data-d="2">We are raising <span class="g">€375k</span></h1>
-  <div class="cols" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:30px">
+  <div class="cols" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
    <div class="cols" style="gap:12px">
-    <div class="card" data-d="3" style="display:flex;gap:18px;align-items:center"><div class="big green" style="font-size:40px;min-width:130px"><span data-count="300" data-prefix="€" data-suffix="k">€0k</span></div><div class="k">Business angels for <b>25 %</b>, January 2027</div></div>
-    <div class="card" data-d="4" style="display:flex;gap:18px;align-items:center"><div class="big blue" style="font-size:40px;min-width:130px"><span data-count="75" data-prefix="€" data-suffix="k">€0k</span></div><div class="k">ENISA public loan for young founders, <b>no dilution</b></div></div>
-    <div class="card" data-d="5" style="display:flex;gap:18px;align-items:center"><div class="big yellow" style="font-size:40px;min-width:130px">€45k</div><div class="k">Lowest cash, Feb 2029, then a <b>€400k seed</b></div></div>
+    <div class="card" data-d="3" style="display:flex;gap:18px;align-items:center;padding:18px 24px"><div class="big green" style="font-size:40px;min-width:130px"><span data-count="300" data-prefix="€" data-suffix="k">€0k</span></div><div class="k">Business angels for <b>25 %</b> (€1.2M post-money), Jan 2027</div></div>
+    <div class="card" data-d="4" style="display:flex;gap:18px;align-items:center;padding:18px 24px"><div class="big blue" style="font-size:40px;min-width:130px"><span data-count="75" data-prefix="€" data-suffix="k">€0k</span></div><div class="k">ENISA public loan for young founders, <b>no dilution</b></div></div>
+    <div class="card" data-d="5" style="display:flex;gap:18px;align-items:center;padding:18px 24px"><div class="big yellow" style="font-size:40px;min-width:130px">€45k</div><div class="k">Lowest cash (Feb 2029), then a <b>€400k seed</b> if we hit 3,300 payers</div></div>
    </div>
-   <div class="card" data-d="6">
+   <div class="card" data-d="6" style="padding:20px 24px">
     <div class="k" style="font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase">Use of the €375k</div>
-    <div style="margin-top:14px"><div class="k"><b>57 %</b> · team &amp; product</div><div class="pbar"><i style="--w:57%;background:var(--green)"></i></div></div>
-    <div style="margin-top:16px"><div class="k"><b>29 %</b> · marketing &amp; pilot</div><div class="pbar"><i style="--w:29%;background:var(--blue)"></i></div></div>
-    <div style="margin-top:16px"><div class="k"><b>9 %</b> · admin &amp; legal</div><div class="pbar"><i style="--w:9%;background:#a7c4b5"></i></div></div>
-    <div style="margin-top:16px"><div class="k"><b>5 %</b> · stock &amp; working capital</div><div class="pbar"><i style="--w:5%;background:var(--yellow)"></i></div></div>
-    <div class="k" style="margin-top:20px">Exit: sale to an irrigation group, as Husqvarna bought Gardena.</div>
+    <div style="margin-top:8px"><div class="k"><b>57 %</b> · team &amp; product</div><div class="pbar"><i style="--w:57%;background:var(--green)"></i></div></div>
+    <div style="margin-top:8px"><div class="k"><b>29 %</b> · marketing &amp; pilot</div><div class="pbar"><i style="--w:29%;background:var(--blue)"></i></div></div>
+    <div style="margin-top:8px"><div class="k"><b>9 %</b> · admin &amp; legal</div><div class="pbar"><i style="--w:9%;background:#a7c4b5"></i></div></div>
+    <div style="margin-top:8px"><div class="k"><b>5 %</b> · stock &amp; working capital</div><div class="pbar"><i style="--w:5%;background:var(--yellow)"></i></div></div>
+    <div class="k" style="margin-top:14px"><b>Cash, month by month (€k)</b></div><svg id="cashchart" viewBox="0 0 460 120" width="100%" height="110"></svg>
    </div>
   </div>
+   <div class="foot" data-d="7">Exit: sale to an irrigation group at ≈ 3× revenue (≈ €2.8M in 2032), as Husqvarna bought Gardena</div>
  </section>
 
  <!-- 16 UNIT ECONOMICS & SENSITIVITY -->
@@ -423,16 +424,16 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:
   <h1 data-d="2">Organic growth <span class="g">makes it pay</span></h1>
   <div class="cols" style="grid-template-columns:repeat(3,1fr);margin-top:36px">
    <div class="card" data-d="3"><div class="big green" style="font-size:52px">€33</div><div class="k" style="margin-top:10px">profit per Premium customer (17 months) + <b>€30</b> per kit</div></div>
-   <div class="card" data-d="4"><div class="big yellow" style="font-size:52px">1.3 → 3.6</div><div class="k" style="margin-top:10px">euros back per euro of marketing, 2027 → 2029 (paid ads alone: 1.1)</div></div>
+   <div class="card" data-d="4"><div class="big yellow" style="font-size:52px">1.3 → 3.6</div><div class="k" style="margin-top:10px">LTV / CAC, all channels, 2027 → 2029. Paid ads alone: CAC €47–52 → 1.1×</div></div>
    <div class="card" data-d="5"><div class="big blue" style="font-size:52px">60 %</div><div class="k" style="margin-top:10px">of installs organic by 2029: store search, referrals, shops</div></div>
   </div>
-  <div class="card" data-d="6" style="margin-top:18px;display:flex;gap:18px;align-items:center;border-color:rgba(248,113,113,.4)"><div class="ico" style="color:rgb(248,113,113);background:transparent;border:1px solid rgba(248,113,113,.45)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><div class="k"><b>Prudent case</b> (30 % fewer payers and kits, ads +30 %): no break-even. Our checkpoint: if fewer than 5 % pay in the pilot, we switch to <b>kit-first</b>, no hires, no seed until the numbers recover.</div></div>
+  <div class="card" data-d="6" style="margin-top:18px;display:flex;gap:18px;align-items:center;border-color:rgba(248,113,113,.4)"><div class="ico" style="color:rgb(248,113,113);background:transparent;border:1px solid rgba(248,113,113,.45)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></div><div class="k"><b>Prudent case</b> (30 % fewer payers and kits, ads +30 %): EBITDA 2029 −€219k, lowest cash still +€29k before the seed, but no break-even. Checkpoint: if fewer than 5 % pay in the pilot, we go <b>kit-first</b>: no hires, no seed until the numbers recover.</div></div>
  </section>
 
  <!-- 17 RISKS & IMPACT -->
  <section class="slide" data-who="Ilian · Aryan · Matei" data-glow="-250,250,800,-200">
   <div class="eyebrow" data-d="1">14 · Risks &amp; impact</div>
-  <h1 data-d="2">What could go wrong, <span class="g">and our answer</span></h1>
+  <h1 data-d="2">What could go wrong, <span>and our answer</span></h1>
   <div class="cols" style="gap:10px;margin-top:22px">
    <div class="card risk" data-d="3"><div class="ico" style="color:rgb(56,189,248);background:transparent;border:1px solid rgba(56,189,248,.45)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v5"/></svg></div><b>Tech</b><div class="k">Our own kit works anywhere; we say "likely", never "certain"</div></div>
    <div class="card risk" data-d="4"><div class="ico" style="color:rgb(167,196,181);background:transparent;border:1px solid rgba(167,196,181,.45)"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 20h12M5 8h14"/><path d="M5 8l-2 6h4zM19 8l-2 6h4z"/></svg></div><b>Legal</b><div class="k">GDPR by design, EU servers; CE certification before kit sales</div></div>
@@ -486,11 +487,11 @@ table.t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:
     <tr><td>Marketing</td><td>−29.9</td><td>−70.0</td><td>−90.0</td><td>−100.0</td><td>−110.0</td><td>−120.0</td></tr>
     <tr><td>R&amp;D, CE · admin</td><td>−37.3</td><td>−27.1</td><td>−30.7</td><td>−39.3</td><td>−41.7</td><td>−42.9</td></tr>
     <tr class="b"><td>EBITDA</td><td class="neg">−92.8</td><td class="neg">−91.6</td><td class="neg">−118.0</td><td class="neg">−43.2</td><td class="neg">−29.0</td><td class="pos">41.9</td></tr>
-    <tr><td>Depreciation · interest</td><td>−5.8</td><td>−9.1</td><td>−9.1</td><td>−5.4</td><td>−4.1</td><td>−4.1</td></tr>
+    <tr><td>Depreciation · interest</td><td>−5.8</td><td>−9.1</td><td>−9.1</td><td>−5.3</td><td>−4.1</td><td>−4.2</td></tr>
     <tr class="b"><td>Net income</td><td class="neg">−98.6</td><td class="neg">−100.7</td><td class="neg">−127.1</td><td class="neg">−48.5</td><td class="neg">−33.1</td><td class="pos">37.7</td></tr>
    </table>
-   <table class="t">
-    <tr><th>Balance sheet, 31 Dec</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr>
+   <table class="t" style="font-size:13px">
+    <tr><th>Cash flow</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr><tr><td>Operating</td><td>−118.7</td><td>−125.8</td><td>−148.8</td><td>−74.7</td></tr><tr><td>Investing (tooling)</td><td>−15.0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>Financing</td><td>375.0</td><td>0</td><td>400.0</td><td>0</td></tr><tr class="b"><td>Cash, end of year</td><td>241.3</td><td>115.6</td><td>366.8</td><td>292.1</td></tr><tr><th>Balance sheet, 31 Dec</th><th></th><th></th><th></th><th></th></tr>
     <tr><td>Cash</td><td>241.3</td><td>115.6</td><td>366.8</td><td>292.1</td></tr>
     <tr><td>Stock + receivables</td><td>7.1</td><td>20.8</td><td>32.1</td><td>45.2</td></tr>
     <tr><td>Supplier deposits</td><td>16.7</td><td>33.0</td><td>48.4</td><td>62.7</td></tr>
@@ -619,6 +620,10 @@ const SV=[['Lost/damaged a plant to watering, 3 months',[['Yes, more than once',
 const sg=document.getElementById('surveygrid');if(sg)sg.innerHTML=SV.map(([q,a])=>`<div class="card"><div class="lab">${q}</div>${a.map(([l,n])=>`<div class="r"><span>${l}</span><div class="pbar"><i style="--w:${(n/52*100).toFixed(0)}%;background:var(--green)"></i></div><span>${n} · ${Math.round(n/52*100)}%</span></div>`).join('')}</div>`).join('');
 function countUp(el){const to=+el.dataset.count,suf=el.dataset.suffix||'',pre=el.dataset.prefix||'',sep=el.dataset.sep;const st=performance.now(),dur=1300;
  (function f(){const k=Math.min(1,(performance.now()-st)/dur),v=to*(1-Math.pow(1-k,3));el.textContent=pre+(sep?Math.round(v).toLocaleString('en-US'):Math.round(v))+suf;if(k<1)requestAnimationFrame(f)})();}
+fetch('cash.json').then(r=>r.json()).then(c=>{const el=document.getElementById('cashchart');if(!el)return;c=c.slice(0,48);const X=i=>10+i*(440/(c.length-1)),Y=v=>100-v/450*90;
+ let h=`<line x1="10" y1="100" x2="450" y2="100" stroke="rgba(255,255,255,.15)"/><polyline points="${c.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="#4ade80" stroke-width="3" stroke-linejoin="round"/>`;
+ const mi=c.slice(0,26).reduce((a,v,i)=>v<c[a]?i:a,0);h+=`<circle cx="${X(mi)}" cy="${Y(c[mi])}" r="5" fill="#f5c451"/><text x="${X(mi)-8}" y="${Y(c[mi])+4}" text-anchor="end" fill="#f5c451" font-size="13" font-weight="800">${Math.round(c[mi])}</text><text x="${X(26)+6}" y="${Y(c[26])+4}" fill="#c4d1c9" font-size="12">seed</text>`;
+ ['2027','2028','2029','2030'].forEach((y,k)=>h+=`<text x="${X(k*12+6)}" y="116" text-anchor="middle" fill="#8fa89a" font-size="11">${y}</text>`);el.innerHTML=h}).catch(()=>{});
 const frame=document.getElementById('demoframe');
 function go(i){if(i<0||i>=S.length||i===cur)return;const prev=S[cur];
  if(prev){prev.classList.remove('on');prev.querySelectorAll('.b').forEach(b=>b.style.height='0')}
@@ -626,8 +631,8 @@ function go(i){if(i<0||i>=S.length||i===cur)return;const prev=S[cur];
  const g=(s.dataset.glow||'300,-200,-100,250').split(',').map(Number);
  document.getElementById('g1').style.transform=`translate(${g[0]}px,${g[1]}px)`;document.getElementById('g2').style.transform=`translate(${g[2]}px,${g[3]}px)`;
  document.getElementById('hdr').style.opacity=s.dataset.nohdr?0:1;
- document.getElementById('num').textContent=(i+1)+' / '+S.length;
- document.getElementById('who').textContent=s.dataset.who||'';
+ document.getElementById('num').textContent=s.dataset.demo?'':(i+1)+' / '+S.length;
+ document.getElementById('who').textContent=(s.dataset.demo||s.classList.contains('photo'))?'':(s.dataset.who||'');
  document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
  s.querySelectorAll('[data-count]').forEach(e=>setTimeout(()=>countUp(e),(+(e.closest('[data-d]')?.dataset.d||0))*180+250));
  setTimeout(()=>s.querySelectorAll('.b').forEach(b=>b.style.height=b.dataset.h+'%'),700);

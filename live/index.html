@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -75,14 +75,14 @@ h1[tabindex="-1"]:focus{outline:none}
 .hdr .title{flex:1;min-width:0;font-weight:800;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .brand{display:flex;align-items:center;gap:var(--s2);font-weight:800;font-size:22px;letter-spacing:-.02em;padding-left:var(--s1);flex:1}
 .brand .ai{color:var(--leaf)}
-.logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--leaf),var(--green));display:grid;place-items:center;color:#fff;flex:none}
+.logo{width:32px;height:32px;object-fit:contain;flex:none;display:block}
 .iconbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink);flex:none;transition:background .15s,transform .12s var(--ease)}
 .iconbtn:active{background:var(--soft-2);transform:scale(.94)}
 .hdr .spacer{width:44px;flex:none}
 .pill-prem{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:linear-gradient(120deg,#1f8a4c,#2a7fd4);color:#fff;font-size:13px;font-weight:800}
 
 main{flex:1;position:relative}
-.screen{display:none;padding:var(--s2) var(--s4) calc(var(--tabh) + var(--sab) + var(--s6))}
+.screen{display:none;padding:var(--s2) var(--s4) calc(var(--tabh) + var(--sab) + 48px)}
 .screen.nobar{padding-bottom:calc(var(--sab) + var(--s6))}
 .screen.active{display:block}
 .screen.in-push{animation:inPush .24s var(--ease)}
@@ -242,6 +242,7 @@ main{flex:1;position:relative}
 .act.w{color:var(--water)}
 @media (prefers-color-scheme:dark){ .act.w{color:var(--on-water)} }
 .act.d{color:var(--leaf)}
+.act small.per-area{display:block;font-size:11px;font-weight:700;color:var(--ink-3)}
 .act.s{color:var(--ink-3);font-weight:700;font-size:13px;white-space:normal;max-width:132px;line-height:1.2}
 .save{background:linear-gradient(150deg,#1f8a4c,#17703d);color:#fff}
 .save .big{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:2px 0}
@@ -259,6 +260,10 @@ details[open] summary svg{transform:rotate(180deg)}
 .how code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:var(--soft);border-radius:8px;padding:8px 10px;display:block;color:var(--ink);white-space:pre-wrap;line-height:1.5;margin-bottom:10px}
 table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
 td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.cmpT td,.cmpT th{padding:9px 4px;font-size:14px}
+.cmpT td:nth-child(n+2),.cmpT th:nth-child(n+2){text-align:center;width:24%}
+.cmpT th:last-child,.cmpT td:last-child b{color:var(--on-green)}
+.lock{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:14px;padding:12px;margin-top:8px}
 th{color:var(--ink-3);font-weight:700;font-size:12px}
 tr.cur td{color:var(--on-green);font-weight:800}
 .savebox label{font-size:14px;font-weight:700;display:block;margin:10px 0 6px}
@@ -410,14 +415,19 @@ tr.cur td{color:var(--on-green);font-weight:800}
 .onb .art{width:220px;height:200px;margin:0 auto var(--s5)}
 .onb h1{font-size:28px;text-align:center}
 .onb .slide > p{text-align:center;color:var(--ink-2);margin:10px auto 0;max-width:320px}
+.onbnav{display:flex;gap:10px}
+.onbnav .btn + .btn{margin-top:0}
+.onbnav #onbBack{flex:0 0 34%}
 .dots{display:flex;gap:6px;justify-content:center;margin:var(--s4) 0}
 .dots i{width:8px;height:8px;border-radius:4px;background:var(--line);transition:width .2s var(--ease),background .2s}
 .dots i.on{width:22px;background:var(--green)}
 
 .footer{padding:var(--s2) var(--s4) var(--s4);text-align:center;font-size:12px;color:var(--ink-3)}
-.toast{position:fixed;left:50%;top:calc(var(--sat) + 70px);transform:translate(-50%,-12px);background:#14241a;color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease);z-index:70;max-width:calc(100% - 32px);box-shadow:var(--shadow-lg)}
+.toast{position:fixed;left:50%;bottom:calc(var(--tabh) + var(--sab) + 18px);transform:translate(-50%,12px);background:#14241a;color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease);z-index:70;max-width:calc(100% - 32px);box-shadow:var(--shadow-lg)}
 @media (prefers-color-scheme:dark){ .toast{background:#e7efe9;color:#14241a} }
 .toast.show{opacity:1;transform:translate(-50%,0)}
+body.nobar .toast{bottom:calc(var(--sab) + 96px)}
+@media (min-width:560px){ .toast{bottom:calc(var(--tabh) + 42px)} body.nobar .toast{bottom:120px} }
 .busy{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink-2);font-size:14px;padding:20px 0}
 .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--soft-green);border-top-color:var(--green);animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -432,7 +442,7 @@ tr.cur td{color:var(--on-green);font-weight:800}
 :root{--r:16px;--r-sm:12px;--shadow:0 1px 2px rgba(20,36,26,.06),0 0 0 1px rgba(20,36,26,.05);--shadow-lg:0 12px 32px rgba(20,36,26,.14)}
 @media (prefers-color-scheme:dark){:root{--shadow:0 0 0 1px rgba(255,255,255,.06)}}
 .btn{border-radius:14px}.btn-primary{box-shadow:none}
-.logo,.tab-scan,.pill-prem,.save{background:var(--green)!important}
+.tab-scan,.pill-prem,.save{background:var(--green)!important}
 .tab-scan{border-radius:18px}
 .promo.prem,.phead{background:var(--green)!important}
 .hero,.gart,.kitart{background:var(--soft-green)!important}
@@ -446,7 +456,7 @@ tr.cur td{color:var(--on-green);font-weight:800}
 <div class="app" id="app">
   <header class="hdr" id="hdr">
     <button class="iconbtn" id="backBtn" hidden aria-label="Back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <div class="brand" id="brand"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6 0-9 6-14-7 0-11 3-11 8"/><path d="M12 21c0-4-2-6-6-7"/></svg></span><span>gr<span class="ai">AI</span>n</span></div>
+    <div class="brand" id="brand"><img class="logo" src="../logo.png" alt="" width="32" height="32"><span>gr<span class="ai">AI</span>n</span></div>
     <div class="title" id="hdrTitle" hidden></div>
     <button class="pill-prem" id="premChip" hidden type="button">Premium</button>
     <button class="iconbtn" id="shareBtn" hidden aria-label="Share result"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg></button>
@@ -566,7 +576,7 @@ tr.cur td{color:var(--on-green);font-weight:800}
       <div class="card"><h2>What to do now</h2><ol class="actions" id="actions"></ol></div>
       <div class="card savebox">
         <div id="saveForm">
-          <h2>Save to my garden</h2>
+          <h2 id="saveTitle">Save to my garden</h2>
           <p class="muted" style="margin:2px 0 0">Get a daily “water or skip” to-do for this plant, updated with each new forecast.</p>
           <label for="plantName">Name</label>
           <input class="input" id="plantName" type="text" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="e.g. Balcony basil">
@@ -575,7 +585,7 @@ tr.cur td{color:var(--on-green);font-weight:800}
         <div class="row" id="savedMsg" hidden>
           <span class="actions"><span class="num" style="background:var(--leaf)">✓</span></span>
           <div style="flex:1;min-width:0"><b id="savedName"></b><div class="muted">is in your garden</div></div>
-          <button class="btn btn-secondary btn-sm" id="openGardenBtn" type="button">Open My garden</button>
+          <button class="btn btn-secondary btn-sm" id="openGardenBtn" type="button">Open Today</button>
         </div>
       </div>
       <div class="card">
@@ -634,7 +644,7 @@ tr.cur td{color:var(--on-green);font-weight:800}
 
 <!-- ONBOARDING -->
 <div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-label="Welcome to grAIn">
-  <div class="top"><span class="brand" style="font-size:20px"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6 0-9 6-14-7 0-11 3-11 8"/><path d="M12 21c0-4-2-6-6-7"/></svg></span><span>gr<span class="ai">AI</span>n</span></span><button class="linkbtn" id="onbSkip" type="button" style="color:var(--ink-3)">Skip</button></div>
+  <div class="top"><span class="brand" style="font-size:20px"><img class="logo" src="../logo.png" alt="" width="32" height="32"><span>gr<span class="ai">AI</span>n</span></span><button class="linkbtn" id="onbSkip" type="button" style="color:var(--ink-3)">Skip</button></div>
   <div class="slides">
     <div class="slide on" data-i="0">
       <svg class="art" viewBox="0 0 220 200" fill="none" aria-hidden="true"><circle cx="110" cy="100" r="88" fill="var(--soft-green)"/><rect x="70" y="30" width="80" height="148" rx="16" fill="var(--card)" stroke="#1f8a4c" stroke-width="4"/><path d="M110 150c0-28 3-44 30-66-34-2-52 14-52 40" fill="#2fb465"/><path d="M109 150c-2-16-10-24-28-28 2 16 12 26 28 28z" fill="#1f8a4c"/><path d="M84 54h-6v10M136 54h6v10M84 164h-6v-10M136 164h6v-10" stroke="#1f8a4c" stroke-width="4" stroke-linecap="round"/><circle cx="176" cy="58" r="16" fill="#e8901a"/><path d="M42 132c0 5-4 9-9 9s-9-4-9-9c0-6 9-16 9-16s9 10 9 16z" fill="#2a7fd4"/></svg>
@@ -648,7 +658,7 @@ tr.cur td{color:var(--on-green);font-weight:800}
       <div style="margin-top:18px">
         <input class="input" id="onbCity" type="search" placeholder="Search a city" autocomplete="off" enterkeyhint="search" aria-label="Search a city">
         <ul class="results" id="onbResults"></ul>
-        <p class="muted" style="text-align:center;margin-top:8px" id="onbLoc">Current: Madrid</p>
+        <p class="muted" style="text-align:center;margin-top:8px" id="onbLoc">Madrid (you can change it later)</p>
         <button class="btn btn-ghost" id="onbGps" type="button">Use my location</button>
       </div>
     </div>
@@ -660,7 +670,7 @@ tr.cur td{color:var(--on-green);font-weight:800}
     </div>
   </div>
   <div class="dots" id="onbDots"><i class="on"></i><i></i><i></i></div>
-  <button class="btn btn-primary" id="onbNext" type="button">Next</button>
+  <div class="onbnav"><button class="btn btn-secondary" id="onbBack" type="button" hidden>Back</button><button class="btn btn-primary" id="onbNext" type="button">Next</button></div>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -674,6 +684,16 @@ tr.cur td{color:var(--on-green);font-weight:800}
     <button class="sample" data-src="samples/basil-yellowing.jpg" data-plant="basil" data-name="Sample: yellowing basil" type="button"><img src="samples/basil-yellowing.jpg" alt="Basil plant with yellowing upper leaves" loading="lazy"><span>Sample: yellowing basil</span></button>
     <button class="sample" data-src="samples/tomato-leaf-spot.jpg" data-plant="tomato" data-name="Sample: tomato leaf spots" type="button"><img src="samples/tomato-leaf-spot.jpg" alt="Tomato leaves with brown spots and yellow halos" loading="lazy"><span>Sample: tomato leaf spots</span></button>
   </div>
+</div>
+<div class="sheet" id="premSheet" role="dialog" aria-modal="true" aria-labelledby="premSheetTitle" inert>
+  <div class="grab"></div>
+  <div class="sheet-ill"><img src="../logo.png" alt="" width="64" height="64"></div>
+  <h2 id="premSheetTitle" style="text-align:center">Unlimited plants with Premium</h2>
+  <p style="text-align:center;color:var(--ink-2);margin:8px 0 14px">The free plan keeps 1 plant in My garden. Premium adds unlimited plants, health history and kit automation.</p>
+  <table class="cmpT" style="margin-bottom:14px"><tr><th></th><th>Free</th><th>Premium</th></tr><tr><td>Plants</td><td>1</td><td><b>Unlimited</b></td></tr><tr><td>Health history &amp; trend</td><td>–</td><td><b>✓</b></td></tr><tr><td>Kit automation</td><td>–</td><td><b>✓</b></td></tr></table>
+  <button class="btn btn-primary" type="button" data-act="trial">Start 3-month free trial (pilot)</button>
+  <button class="btn btn-ghost" type="button" data-act="notnow">Not now</button>
+  <p class="fine">€3.49/month or €29.99/year after the pilot. No payment is taken in v0.1. <button class="linkbtn" type="button" data-act="gopremium" style="min-height:32px">Compare plans</button></p>
 </div>
 <div class="sheet" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle" inert>
   <div class="grab"></div>
@@ -717,7 +737,11 @@ const addDays = (s, n) => { const d = new Date(s + 'T12:00:00'); d.setDate(d.get
 const daysBetween = (a, b) => Math.round((Date.parse(b + 'T12:00:00') - Date.parse(a + 'T12:00:00')) / 864e5);
 const shortDate = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const dayName = s => { const n = daysBetween(todayStr(), s); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : new Date(s + 'T12:00:00').toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short'}); };
-const TARIFF = 2.5;   // € per m³ – Madrid domestic water tariff, rounded estimate
+const TARIFF = 2.5;   // € per m³ – Madrid domestic tariff ≈ Spanish average, rounded estimate
+const tariffNote = () => {
+  const name = ((state.wx && state.wx.source !== 'sample' ? state.wx.loc : state.loc) || {}).name || '';
+  return /^madrid\b/i.test(name) ? `€ at the Madrid tariff of about €${TARIFF.toFixed(2)}/m³ (estimate).` : `€ at about €${TARIFF.toFixed(2)}/m³, Spanish average (estimate).`;
+};
 
 /* ---------------- icons & illustrations ---------------- */
 const I = {
@@ -885,6 +909,7 @@ function show(id, mode){
   $('#premChip').hidden = !(root && prem);
   $('#hdrSpacer').hidden = root || share;
   $('#tabbar').classList.toggle('hide', NOBAR.has(id));
+  document.body.classList.toggle('nobar', NOBAR.has(id));
   $('#footer').hidden = !NOBAR.has(id);
   $$('#tabbar [data-tab]').forEach(b => { if (b.dataset.tab === curTab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   window.scrollTo(0,0);
@@ -936,6 +961,7 @@ function loadImage(src, presetPlant, done){
       renderAnalysis();
       resetAnswers(presetPlant);
       state.savedId = null;
+      $('#plantName').value = '';
       if (current() !== 's-scan'){ curTab = 'scan'; stack = ['s-scan']; }
       go('s-check');
       ensureWeather();
@@ -1109,7 +1135,17 @@ document.addEventListener('click', e => {
     if (state.answers.size && !sizeItems().some(s => s.id === state.answers.size)) delete state.answers.size;
     renderSize();
   }
+  revealNextQuestion();
 });
+function revealNextQuestion(){
+  requestAnimationFrame(() => {
+    const nextQ = ['plant','where','size','soil'].find(k => !state.answers[k]);
+    const cta = $('#s-check .sticky-cta');
+    if (!nextQ || !cta || current() !== 's-check') return;
+    const tb = document.getElementById('q-' + nextQ).getBoundingClientRect(), limit = cta.getBoundingClientRect().top - 12;
+    if (tb.bottom > limit) window.scrollBy({top: Math.min(tb.bottom - limit, Math.max(0, tb.top - 72)), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
+}
 $('#planBtn').addEventListener('click', () => {
   const missing = ['plant','where','size','soil'].filter(q => !state.answers[q]);
   if (missing.length){
@@ -1278,20 +1314,26 @@ function planFor(c, start, days, opts = {}){
     peak = Math.max(peak, etc);
     deficit = Math.max(0, deficit + etc - eff);
     const next = days[i+1];
-    const rainTomorrow = c.w.outdoor && next && next.prob >= 60 && RAIN_EFF * next.rain >= 0.5 * deficit;
+    // same rules as the Weather tab: rain tomorrow (≥ 60 % or ≥ 3 mm) or frost (min ≤ 2 °C) postpone an outdoor watering
+    const rainTomorrow = c.w.outdoor && next && (next.prob >= 60 || next.rain >= 3);
+    const frost = c.w.outdoor && typeof d.tmin === 'number' && 'tmin' in d && d.tmin <= 2;
     let action, litres = 0;
-    if (i === 0 && opts.doneFirst){ action = 'done'; litres = opts.doneLitres || 0; total += litres; deficit = 0; }
-    else if (deficit >= c.raw && !(rainTomorrow && deficit < 1.5 * c.raw)){
-      litres = deficit * c.sz.area;                    // 1 mm on 1 m² = 1 L
-      action = 'water'; total += litres; deficit = 0;
-    } else if (deficit >= c.raw) action = 'rain-next';
+    if (i === 0 && opts.doneFirst){ action = 'done'; litres = opts.doneLitres || 0; deficit = 0; }
+    else if (deficit >= c.raw && frost && deficit < 2 * c.raw) action = 'frost';
+    else if (deficit >= c.raw && rainTomorrow && deficit < 1.5 * c.raw) action = 'rain-next';
+    else if (deficit >= c.raw){
+      const mm = Math.min(deficit, c.raw);            // one watering refills at most the plant's threshold
+      litres = mm * c.sz.area;                         // 1 mm on 1 m² = 1 L
+      action = 'water'; total += litres; deficit -= mm;
+    }
+    else if (frost) action = 'frost';
     else if (c.w.outdoor && eff >= etc && d.rain >= 0.5) action = 'rain';
     else action = 'moist';
     out.push({...d, etc, eff, action, litres, deficit});
   });
   // naive baseline: a fixed timer gives the same dose every day, sized for the week's peak need, ignoring rain,
   // starting from the same soil (a dry pot gets the same first refill)
-  const baseline = (days.length * peak + (opts.doneFirst ? 0 : start)) * c.sz.area + (opts.doneFirst ? (opts.doneLitres || 0) : 0);
+  const baseline = (days.length * peak + start) * c.sz.area;
   return {days:out, total, baseline, raw:c.raw, p:c.p, w:c.w, sz:c.sz, indoorF:c.indoorF};
 }
 function plan(){
@@ -1299,10 +1341,9 @@ function plan(){
   return planFor(c, startFromSoil(state.answers.soil, c.raw), next7());
 }
 // saved plant: roll its soil balance from the last known day to today with the observed weather
-function plantToday(pl){
-  const c = cfgOf(pl); if (!c || !state.wx) return null;
+function rolledDeficit(pl, c, bal){
   const today = todayStr();
-  let deficit = pl.bal.deficit, from = pl.bal.date;
+  let deficit = bal.deficit, from = bal.date;
   if (from < today){
     const known = state.wx.days.filter(d => d.date >= from && d.date < today);
     known.forEach(d => { const n = dayNeed(c, d); deficit = Math.max(0, deficit + n.etc - n.eff); });
@@ -1310,8 +1351,18 @@ function plantToday(pl){
     if (gap){ const t = state.wx.days.find(d => d.date === today); if (t) deficit += gap * dayNeed(c, t).etc; }
     deficit = Math.min(deficit, 2 * c.raw);
   }
-  const doneToday = pl.done === today;
-  return planFor(c, doneToday ? 0 : deficit, next7(), {doneFirst: doneToday, doneLitres: pl.doneL});
+  return deficit;
+}
+function plantToday(pl){
+  const c = cfgOf(pl); if (!c || !state.wx) return null;
+  const doneToday = pl.done === todayStr();
+  return planFor(c, doneToday ? 0 : rolledDeficit(pl, c, pl.bal), next7(), {doneFirst: doneToday, doneLitres: pl.doneL});
+}
+// this week's plan as it stood this morning (before any "Done" tap): used for "saved this week"
+function plantWeek(pl){
+  const c = cfgOf(pl); if (!c || !state.wx) return null;
+  const bal = pl.done === todayStr() && pl.prevBal ? pl.prevBal : pl.bal;
+  return planFor(c, rolledDeficit(pl, c, bal), next7());
 }
 
 /* ---------------- diagnosis ---------------- */
@@ -1402,10 +1453,11 @@ function daysHTML(P){
     const dt = new Date(x.date + 'T12:00:00');
     const lbl = x.date === todayStr() ? 'Today' : x.date === todayStr(1) ? 'Tmrw' : DAYN[dt.getDay()];
     let act;
-    if (x.action === 'water') act = `<span class="act w">Water ${fmtL(x.litres)}</span>`;
+    if (x.action === 'water') act = `<span class="act w">Water ${fmtL(x.litres)}${P.sz.area >= 1 ? `<small class="per-area">for ${P.sz.area} m²</small>` : ''}</span>`;
     else if (x.action === 'done') act = `<span class="act d">Watered ✓</span>`;
     else if (x.action === 'rain') act = `<span class="act s">Skip – rain</span>`;
     else if (x.action === 'rain-next') act = `<span class="act s">Skip – rain tomorrow</span>`;
+    else if (x.action === 'frost') act = `<span class="act s">Skip – frost risk</span>`;
     else act = `<span class="act s">Skip – soil still moist</span>`;
     return `<div class="day${x.action === 'water' ? ' water' : ''}"><div class="d"><b>${lbl}</b><span>${dt.getDate()} ${dt.toLocaleString('en',{month:'short'})}</span></div>
       <div class="wx"><i title="Max temperature">${wxIcon(x, 15)}${Math.round(x.tmax)}°</i><i title="Rain">${I.drop(12)}${x.rain.toFixed(1)} mm${x.prob ? ' · ' + Math.round(x.prob) + '%' : ''}</i>${indoor ? '<i class="muted">indoors</i>' : ''}</div>${act}</div>`;
@@ -1465,12 +1517,18 @@ function renderSaveCard(){
   $('#saveForm').hidden = false; $('#savedMsg').hidden = true;
   const pl = PLANTS.find(x => x.id === state.answers.plant);
   const inp = $('#plantName');
-  if (re){ inp.value = re.name; $('#saveBtn').textContent = 'Update in my garden'; }
-  else { if (!inp.dataset.touched) inp.value = pl.id === 'other' ? 'My plant' : 'My ' + pl.name.split(' /')[0].toLowerCase(); $('#saveBtn').textContent = 'Save to my garden'; }
+  // the name field starts empty; its placeholder is the name used when it stays empty
+  inp.placeholder = re ? re.name : (pl.id === 'other' ? 'My plant' : 'My ' + pl.name.split(' /')[0].toLowerCase());
+  const t = re ? 'Update in my garden' : 'Save to my garden';
+  $('#saveBtn').textContent = t; $('#saveTitle').textContent = t;
 }
-$('#plantName').addEventListener('input', e => { e.target.dataset.touched = '1'; });
 $('#saveBtn').addEventListener('click', () => {
-  const name = $('#plantName').value.trim() || 'My plant';
+  // Free plan = 1 plant in My garden; a 2nd plant opens the Premium sheet (the trial then finishes the save)
+  if (!state.rescanId && !isPremium() && garden.list().length >= 1){ state.pendingSave = true; openSheet('premSheet'); return; }
+  doSave();
+});
+function doSave(){
+  const name = $('#plantName').value.trim() || $('#plantName').placeholder || 'My plant';
   const c = cfgOf(state.answers); if (!c) return;
   const a = state.analysis, d = lastDiag;
   const prev = state.rescanId ? garden.get(state.rescanId) : null;
@@ -1491,10 +1549,10 @@ $('#saveBtn').addEventListener('click', () => {
   if (!ok || !garden.get(id)){ toast('Could not save – storage is full or blocked on this browser.'); return; }
   buzz();
   state.savedId = id; state.rescanId = null;
-  $('#plantName').dataset.touched = '';
+  $('#plantName').value = '';
   renderSaveCard();
   toast(`Saved “${name}” to My garden`);
-});
+}
 $('#openGardenBtn').addEventListener('click', () => tab('today'));
 
 function howHTML(P){
@@ -1555,10 +1613,14 @@ function renderToday(){
   const doneN = due.filter(i => i.kind === 'done').length;
   const left = due.filter(i => i.kind === 'water');
   const leftL = left.reduce((s,i) => s + i.litres, 0);
-  if (!left.length){ const m = store.get('grain.days') || {}; if (!m[todayStr()]){ m[todayStr()] = 1; store.set('grain.days', m); } }
+  { // today counts for the streak only while nothing is left to water (Undo removes it again)
+    const m = store.get('grain.days') || {};
+    if (!left.length) m[todayStr()] = 1; else delete m[todayStr()];
+    store.set('grain.days', m);
+  }
   const streak = streakDays();
   let weekSaved = 0;
-  items.forEach(i => { if (i.P) weekSaved += Math.max(0, i.P.baseline - i.P.total); });
+  list.forEach(pl => { const W = plantWeek(pl); if (W) weekSaved += Math.max(0, W.baseline - W.total); });
   const monthSaved = weekSaved * 30 / 7;
   const pct = due.length ? Math.round(100 * doneN / due.length) : 100;
   const upcoming = [];
@@ -1577,14 +1639,16 @@ function renderToday(){
       <div class="kpi blue"><span class="k">Saved this week</span><b>${fmtL(weekSaved)}</b><span>${fmtEur(weekSaved)} vs a daily timer</span></div>
       <div class="kpi"><span class="k">This month</span><b>${fmtL(monthSaved)}</b><span>${fmtEur(monthSaved)} projected</span></div>
     </div>
-    <p class="hint" style="margin:-4px 0 12px">€ at the Madrid tariff of about €${TARIFF.toFixed(2)}/m³ (estimate).</p>
+    <p class="hint" style="margin:-4px 0 12px">${tariffNote()}</p>
     ${NOTIF ? `<button class="rem" type="button" data-act="rem" aria-pressed="${remOn()}">${I.bell()}<span>${remOn() ? 'Reminder on at 8:00 · tap to turn off' : 'Remind me at 8:00'}</span></button>` : ''}
     <div class="sect"><h2>Today’s watering</h2><span class="muted">${esc(state.wx.source === 'live' ? 'Live forecast' : state.wx.source === 'cache' ? 'Saved forecast' : 'Offline sample')}</span></div>
     ${items.map(({pl, kind, litres}) => {
       let act, btn = '';
-      if (kind === 'water'){ act = `<span class="act w">Water ${fmtL(litres)}</span>`; btn = `<button class="tick" type="button" data-act="done" data-id="${pl.id}" aria-label="Mark ${esc(pl.name)} as watered">${I.check()}<span>Done</span></button>`; }
+      if (kind === 'water'){ const sz = sizesFor(pl.where).find(x => x.id === pl.size); act = `<span class="act w">Water ${fmtL(litres)}${sz && sz.area >= 1 ? ` <small class="muted" style="font-weight:600">for ${sz.area} m²</small>` : ''}</span>`; btn = `<button class="tick" type="button" data-act="done" data-id="${pl.id}" aria-label="Mark ${esc(pl.name)} as watered">${I.check()}<span>Done</span></button>`; }
       else if (kind === 'done'){ act = `<span class="act d">Watered ✓</span>`; btn = `<button class="tick on" type="button" data-act="undo" data-id="${pl.id}" aria-label="Undo watered for ${esc(pl.name)}">${I.check()}<span>Undo</span></button>`; }
-      else if (kind === 'rain' || kind === 'rain-next') act = `<span class="act s">Skip – rain</span>`;
+      else if (kind === 'rain') act = `<span class="act s">Skip – rain</span>`;
+      else if (kind === 'rain-next') act = `<span class="act s">Skip – rain tomorrow</span>`;
+      else if (kind === 'frost') act = `<span class="act s">Skip – frost risk</span>`;
       else act = `<span class="act s">OK – soil moist</span>`;
       return `<div class="prow"><button class="popen" type="button" data-act="open" data-id="${pl.id}">${thumbHTML(pl)}<span class="pmeta"><b>${esc(pl.name)}</b>${act}</span></button>${btn}</div>`;
     }).join('')}
@@ -1608,7 +1672,7 @@ function renderGarden(){
     $('#gardenBody').innerHTML = `<div class="card empty"><div class="ill" style="background:var(--soft-green);border-radius:36px;display:grid;place-items:center">${art('monstera', 100)}</div><h2>Your garden is empty</h2><p>Saved plants appear here with their health, diagnosis and watering plan.</p><button class="btn btn-primary" type="button" data-act="tabgo" data-id="scan">Scan your first plant</button></div>`;
     return;
   }
-  $('#gardenBody').innerHTML = `<p class="muted" style="margin:-6px 0 12px">${list.length} plant${list.length > 1 ? 's' : ''}</p>` + list.map(pl => {
+  $('#gardenBody').innerHTML = `<p class="muted" style="margin:-6px 0 12px">${list.length} plant${list.length > 1 ? 's' : ''}${prem ? ' · Premium pilot' : list.length > 1 ? ' · Free plan: new plants need Premium' : ' · Free plan (1 plant)'}</p>` + list.map(pl => {
     const it = state.wx ? todayItem(pl) : null;
     let next = 'Loading forecast…';
     if (it && it.P){
@@ -1676,7 +1740,7 @@ function renderPlant(){
       </div>
       <p style="margin-top:12px;font-size:15px;color:var(--ink-2)">${esc(pl.text || '')}</p>
       <div class="sect" style="margin:16px 0 0"><h2 style="font-size:15px">Health trend</h2></div>
-      ${sparkHTML(pl.scans)}
+      ${isPremium() ? sparkHTML(pl.scans) : `<div class="lock"><span style="color:var(--ink-3)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span><div style="flex:1;min-width:0"><b style="font-size:14px">Premium feature</b><div class="muted" style="font-size:13px">See every re-scan as a trend line (${pl.scans.length} scan${pl.scans.length === 1 ? '' : 's'} saved).</div></div><button class="btn btn-soft btn-sm" type="button" data-act="gopremium">Unlock</button></div>`}
     </div>
     <div class="card">
       <div class="card-h"><h2>To do</h2><span class="pill ${checkedN === 3 ? 'ok' : 'info'}">${checkedN} of ${pl.actions.length || 3}</span></div>
@@ -1730,6 +1794,7 @@ function renderGuideItem(){
 }
 
 /* ---------------- premium & kit ---------------- */
+const CMP = [['Plants in My garden','1','Unlimited'],['Photo diagnosis + 7-day plan','✓','✓'],['Today to-do & reminder','✓','✓'],['Health history & trend','–','✓'],['Several zones','–','✓'],['Kit automation','–','✓'],['Heat / frost / storm alerts','Basic','Smart']];
 const isPremium = () => { const p = store.get('grain.premium'); return !!(p && p.on); };
 function renderPremium(){
   const p = store.get('grain.premium');
@@ -1745,6 +1810,8 @@ function renderPremium(){
       <span class="pill" style="background:rgba(255,255,255,.2);color:#fff">Premium</span>
       <h1 id="t-prem" style="margin-top:10px">Grow more with less water</h1><p>Everything in grAIn, for every corner of your home.</p></div>
     ${p && p.on ? `<div class="card" style="border:2px solid var(--leaf)"><div class="row"><div><h2>Pilot active</h2><p class="muted">Since ${shortDate(p.since)} · ${p.plan === 'year' ? 'yearly' : 'monthly'} plan · free until ${shortDate(addDays(p.since, 90))}</p></div>${I.check(24)}</div><p class="hint">No payment is taken in v0.1.</p><button class="btn btn-secondary" type="button" data-act="endtrial" style="margin-top:12px">End pilot</button></div>` : ''}
+    <div class="card"><h2 style="margin-bottom:8px">Free vs Premium</h2>
+      <table class="cmpT"><tr><th></th><th>Free</th><th>Premium</th></tr>${CMP.map(([k,a,b]) => `<tr><td>${k}</td><td>${a}</td><td><b>${b}</b></td></tr>`).join('')}</table></div>
     <div class="card" style="padding:4px 16px">${feats.map(([ic,t,x]) => `<div class="feat"><span class="ic">${ic}</span><div><b>${t}</b><span>${x}</span></div></div>`).join('')}</div>
     ${p && p.on ? '' : `
     <div class="plans" role="radiogroup" aria-label="Choose a plan">
@@ -1772,14 +1839,15 @@ function renderKit(){
     </div>
     <div class="card" id="kitForm">
       ${k && k.email ? `<div class="row"><div><h2>You're on the list</h2><p class="muted">${esc(k.email)} · since ${shortDate(k.date)}</p></div><span style="color:var(--leaf)">${I.check(26)}</span></div>
-        <p class="hint">Pilot list for v0.1: your email is stored on this device only and is not sent anywhere.</p>
+        <p class="hint">Pilot list: we'll contact you when kits ship. Saved on this phone in v0.1.</p>
         <button class="btn btn-secondary" type="button" data-act="unjoin" style="margin-top:12px">Remove me from the list</button>`
       : `<h2>Join the waiting list</h2><p class="muted" style="margin:2px 0 12px">First kits for the pilot in spring 2027.</p>
         <label class="sr" for="kitEmail">Email</label>
-        <input class="input" id="kitEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" style="margin-bottom:10px">
+        <input class="input" id="kitEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="kitErr" style="margin-bottom:10px">
         <p class="hint" id="kitErr" style="color:var(--danger);margin:-4px 0 10px" hidden>Please enter a valid email address.</p>
         <button class="btn btn-primary" type="button" data-act="join">Join the waiting list</button>
-        <p class="fine">Pilot list for v0.1: your email is stored on this device only and is not sent anywhere.</p>`}
+        <p class="fine">Pilot list: we'll contact you when kits ship. Saved on this phone in v0.1.</p>
+        <p class="fine">Automatic watering from the app (kit automation) is part of grAIn Premium.</p>`}
     </div>`;
 }
 
@@ -1791,20 +1859,29 @@ function renderWeather(){
   const d = next7();
   if (!d.length){ body.innerHTML = '<div class="card"><p class="muted">No forecast available.</p></div>'; return; }
   const et = d.reduce((s,x) => s + x.et0, 0), rain = d.reduce((s,x) => s + x.rain, 0);
-  const rainDays = d.filter(x => wxKind(x) === 'rain').length, tmax = Math.max(...d.map(x => x.tmax));
+  const tmax = Math.max(...d.map(x => x.tmax));
   const hasMin = d.every(x => typeof x.tmin === 'number' && 'tmin' in x);
   const tmin = hasMin ? Math.min(...d.map(x => x.tmin)) : null;
-  let sum;
-  if (tmax >= 30) sum = `Hot week, up to ${Math.round(tmax)} °C: plants lose up to ${Math.max(...d.map(x => x.et0)).toFixed(1)} mm a day. Check small pots every evening.`;
-  else if (rainDays >= 2) sum = `Rain on ${rainDays} days (${rain.toFixed(0)} mm): outdoor plants get most of their water for free, and grAIn skips those days.`;
-  else if (et < 10) sum = `Cool, low-demand week (ET0 ${et.toFixed(1)} mm): most plants need little or no extra water.`;
-  else sum = `Mostly dry week: plants will lose about ${et.toFixed(0)} mm. grAIn waters only when the soil has dried enough.`;
+  const names = arr => arr.map(x => dayName(x.date)).join(', ');
+  const rainD = d.filter(x => x.prob >= 60 || x.rain >= 3), frostD = hasMin ? d.filter(x => x.tmin <= 2) : [], hotD = d.filter(x => x.tmax >= 30);
+  const wxBits = [];
+  if (hotD.length) wxBits.push(`hot (up to ${Math.round(tmax)} °C)`);
+  if (rainD.length) wxBits.push(`rain on ${names(rainD)}`);
+  if (frostD.length) wxBits.push(`frost risk on ${names(frostD)}`);
+  let sum = wxBits.length ? 'This week: ' + wxBits.join('; ') + '. ' : `Dry, ${tmax >= 25 ? 'warm' : 'mild'} week: plants lose about ${et.toFixed(1)} mm (ET0). `;
+  const glist = garden.list();
+  if (glist.length){
+    let waterings = 0, litres = 0, plantsW = 0, skips = 0;
+    glist.forEach(pl => { const P = plantToday(pl); if (!P) return; const w = P.days.filter(x => x.action === 'water'); waterings += w.length; litres += w.reduce((a,x) => a + x.litres, 0); if (w.length) plantsW++; skips += P.days.filter(x => x.action === 'rain-next' || x.action === 'frost').length; });
+    sum += waterings ? `grAIn plans ${waterings} watering${waterings > 1 ? 's' : ''} for ${plantsW} of your ${glist.length} plant${glist.length > 1 ? 's' : ''} (${fmtL(litres)} in total)` : `None of your ${glist.length} plant${glist.length > 1 ? 's needs' : ' needs'} watering this week`;
+    sum += skips ? `, and postpones ${skips} watering${skips > 1 ? 's' : ''} because of rain or frost.` : '.';
+  } else sum += 'Save a plant to see how many waterings it needs this week.';
   const alerts = [];
   const hot = d.filter(x => x.tmax >= 32);
   if (hot.length) alerts.push(['heat', I.alert(), 'Heatwave alert', `${hot.length} day${hot.length > 1 ? 's' : ''} at 32 °C or more (${hot.map(x => dayName(x.date)).join(', ')}). Water early morning and shade pots in the afternoon.`]);
   const wet = d.filter(x => x.rain >= 10 || (x.prob >= 80 && x.rain >= 5));
   if (wet.length) alerts.push(['rain', I.drop(22, 'currentColor'), 'Heavy rain expected', `${wet.map(x => `${dayName(x.date)} ${x.rain.toFixed(0)} mm`).join(', ')}. Empty saucers so pots don't waterlog.`]);
-  if (tmin != null && tmin <= 1) alerts.push(['cold', I.therm(22), 'Frost risk', `Down to ${Math.round(tmin)} °C. Bring basil, lemon trees and succulents inside or cover them at night.`]);
+  if (tmin != null && tmin <= 2) alerts.push(['cold', I.therm(22), 'Frost risk', `Down to ${Math.round(tmin)} °C. Bring basil, lemon trees and succulents inside or cover them at night.`]);
   const maxEt = Math.max(5, ...d.map(x => x.et0));
   body.innerHTML = `
     <div class="card wsum"><span class="ic">${I.leaf(22, 'currentColor')}</span><div><b>What it means for your garden</b><p class="muted" style="margin-top:2px;color:var(--ink-2)">${esc(sum)}</p></div></div>
@@ -1864,9 +1941,13 @@ document.addEventListener('click', e => {
   }
   if (act === 'rem'){ toggleReminder(); return; }
   if (act === 'plan'){ state.plan = id; $$('.plan').forEach(b => b.setAttribute('aria-checked', String(b.dataset.id === id))); return; }
+  if (act === 'gopremium'){ closeSheet(); state.pendingSave = false; go('s-premium'); return; }
+  if (act === 'notnow'){ closeSheet(); state.pendingSave = false; return; }
   if (act === 'trial'){
     store.set('grain.premium', {on:true, plan:state.plan, since:todayStr()}); buzz();
-    renderPremium(); show(current());
+    closeSheet();
+    if (state.pendingSave){ state.pendingSave = false; doSave(); }
+    else { renderPremium(); show(current()); }
     info(`<svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6 0-9 6-14-7 0-11 3-11 8"/><path d="M12 21c0-4-2-6-6-7"/></svg>`, 'Thank you for joining the pilot!', `Premium is now on for 3 months on this device (${state.plan === 'year' ? 'yearly' : 'monthly'} plan chosen). No payment is taken in v0.1 and nothing renews.`);
     return;
   }
@@ -1875,10 +1956,12 @@ document.addEventListener('click', e => {
     const inp = $('#kitEmail'), v = inp.value.trim();
     const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
     inp.classList.toggle('bad', !ok); $('#kitErr').hidden = ok;
+    $('#kitErr').textContent = v ? 'Please enter a valid email address.' : 'Please enter your email address.';
+    inp.setAttribute('aria-invalid', String(!ok));
     if (!ok){ inp.focus(); return; }
     store.set('grain.kitlist', {email:v, date:todayStr()}); buzz();
     renderKit();
-    info(I.drop(54), 'You’re on the waiting list', 'Thanks! This is a pilot list: in v0.1 your email stays on this device only. We will announce the first kits in the app.');
+    info(I.drop(54), 'You’re on the waiting list', "Pilot list: we'll contact you when kits ship. Saved on this phone in v0.1.");
     return;
   }
   if (act === 'unjoin'){ store.set('grain.kitlist', null); renderKit(); toast('Removed from the waiting list'); return; }
@@ -1953,9 +2036,12 @@ function onbShow(i){
   $$('#onb .slide').forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('prev', k < i); s.inert = k !== i; });
   $$('#onbDots i').forEach((d, k) => d.classList.toggle('on', k === i));
   $('#onbNext').textContent = i === 2 ? 'Start using grAIn' : 'Next';
-  if (i === 1) $('#onbLoc').textContent = 'Current: ' + (state.loc ? state.loc.name : 'Madrid');
+  $('#onbBack').hidden = i === 0;
+  if (i === 1) $('#onbLoc').textContent = locLine();
   if (i === 2 && !NOTIF){ $('#onbNotif').hidden = true; $('#onbNotifMsg').textContent = 'Reminders need the app added to your home screen on this phone. You can turn them on later from Today.'; }
 }
+const locLine = () => state.locNote === 'default' ? 'Madrid (you can change it later)' : 'Current: ' + (state.loc ? state.loc.name : 'Madrid');
+$('#onbBack').addEventListener('click', () => { if (onbI > 0) onbShow(onbI - 1); });
 function onbFinish(){
   store.set('grain.onboarded', true);
   $('#onb').hidden = true;
@@ -1963,7 +2049,7 @@ function onbFinish(){
   const h = document.querySelector('.screen.active h1'); if (h) try { h.focus({preventScroll:true}); } catch(e){}
 }
 $('#onbNext').addEventListener('click', () => { buzz(); if (onbI < 2) onbShow(onbI + 1); else onbFinish(); });
-$('#onbSkip').addEventListener('click', onbFinish);
+$('#onbSkip').addEventListener('click', () => { onbFinish(); if (state.locNote === 'default') toast('Using Madrid – you can change it later in Weather'); });
 citySearch($('#onbCity'), $('#onbResults'), loc => { setLocation(loc); $('#onbLoc').textContent = 'Current: ' + loc.name; toast('Location set to ' + loc.name); });
 $('#onbGps').hidden = !CAN_GEO;
 $('#onbGps').addEventListener('click', async () => {
