@@ -21,28 +21,28 @@ window.NOTES = [
 {who:"Matei", title:"Competition & strategy", t:395, say:
 "Who are we up against? Gardena, B-hyve and Rain Bird water smartly, but only with their own 90 to 260 euro hardware. Planta and Greg give plant advice, but can't water. Nobody does both. [→] With the Blue Ocean grid: we eliminate hardware lock-in, reduce the price, raise water savings and create a new category. [→] In Porter's terms: differentiation focus.<br><b>HAND-OFF:</b> And how do we make money? Aryan."},
 {who:"Aryan", title:"Business model", t:430, say:
-"Three revenue streams. Premium at 3.49 a month or 29.99 a year: the top of the price band most people chose in our survey. The kit at 99 euros, sold in the app and in garden centres, with about 30 euros of profit each. And commissions when the plant doctor recommends a product. In 2029 the kit is 75 percent of revenue: the kit is the door, Premium is what stays."},
+"Three revenue streams. Premium at 3.49 a month or 29.99 a year: the top of the price band most people chose in our survey. The kit at 99 euros, sold in the app and in garden centres, with about 30 euros of profit each. And commissions when the plant doctor recommends a product. In 2029 the kit is three quarters of revenue: the kit is the door, Premium is what stays."},
 {who:"Aryan", title:"Go-to-market & roadmap", t:475, say:
 "How we launch: build, measure, learn. Early 2027 we set up the company and test the kit. [→] In spring, a pilot with 200 gardens around Madrid, with clear targets: 25 percent water saved, 40 percent weekly users, 5 percent paying. [→] In June we launch in Spain, [→] grow through Amazon and garden-centre chains in 2028, [→] and raise a seed round in 2029 on real traction. [→] If the pilot misses a target, we fix the offer before we spend on ads.<br><b>HAND-OFF:</b> Who makes this happen? Ilian."},
-{who:"Ilian", title:"Team & organisation", t:505, say:
+{who:"Ilian", title:"Team & organisation", t:500, say:
 "Three founders, each owning one part: Matei strategy and money, Aryan operations and growth, me the product. We will add an agronomist and a hardware engineer as advisors, hire one developer, and later a growth marketer. We are a Spanish S.L.; after the pre-seed the founders keep 75 percent.<br><b>HAND-OFF:</b> Now the numbers. Matei."},
 {who:"Matei", title:"P&L", t:550, say:
 "We built the model month by month, because gardening is seasonal. Revenue grows from 33,000 euros in 2027 to 191,000 and 390,000 in 2029, and almost a million by 2032. Everything is counted without VAT, after the shops' margin, shipping, returns, app-store fees and real Spanish salaries. So we are honest: we lose about 100,000 euros a year while we grow, our first profitable months come in May 2030, and 2032 is our first profitable year."},
 {who:"Matei", title:"Cash flow & funding", t:595, say:
 "So we raise 375,000 euros now: 300,000 from business angels for 25 percent, and a 75,000 euro ENISA loan, a public loan for young founders. 57 percent pays the team and the product, 29 percent marketing and the pilot. Our cash never drops below 45,000 euros, in February 2029. Then, with two seasons of data, we raise a 400,000 euro seed round that carries us to profit. Our exit: a sale to an irrigation group, like Husqvarna bought Gardena."},
-{who:"Matei", title:"Unit economics & sensitivity", t:640, say:
-"A Premium customer brings 33 euros of profit over 17 months, and each kit 30 euros. Paid ads alone only bring back 1.1 euros per euro, so we don't rely on them: counting all channels, each euro of marketing brings back 1.3 in year one and 3.6 by 2029, because 60 percent of our installs become organic. And if we're wrong by 30 percent? With two levers, less marketing and no hire in 2029, the money still lasts until the seed round, but the seed would have to be bigger."},
-{who:"Ilian · Aryan · Matei", title:"Risks & impact", t:675, say:
+{who:"Matei", title:"Unit economics & sensitivity", t:645, say:
+"A Premium customer brings 33 euros of profit over 17 months, and each kit 30 euros. Paid ads alone only bring back 1.1 euros per euro, so we don't rely on them: counting all channels, each euro of marketing brings back 1.3 in year one and 3.6 by 2029, because 60 percent of our installs become organic. And if we're wrong by 30 percent? Then, honestly, the plan doesn't break even. So the pilot and 2028 are our tests: if fewer than 5 percent pay, we switch to kit-first, with no new hires and no seed until the numbers recover."},
+{who:"Ilian · Aryan · Matei", title:"Risks & impact", t:680, say:
 "ILIAN: The tech risks: some sensors won't connect, so our kit works anywhere; and a diagnosis can be wrong, so we say 'likely' and learn from pilot photos. Legally: GDPR by design and CE tests for the kit.<br>ARYAN: The market risk: people may not pay. The pilot is our go or no-go.<br>MATEI: And the money: the prudent plan you just saw. The upside is real too: about 50,000 cubic metres of water saved a year by 2029."},
-{who:"Matei · Aryan · Ilian", title:"Closing", t:705, say:
+{who:"Matei · Aryan · Ilian", title:"Closing", t:710, say:
 "ARYAN: Water is scarce, gardeners need help, and nobody combines smart watering and plant care in one app.<br>ILIAN: And it already works: scan the code and try it.<br>MATEI: With 375,000 euros we run the pilot, launch in Spain and reach 48,000 users by 2029. grAIn: water smarter, grow better. Thank you, we're happy to take your questions."},
-{who:"Appendix", title:"Appendix", t:705, say:"[Only for questions. Press End, then ← to the slide you need, or click a card.]"},
-{who:"Appendix", title:"A1 Survey", t:705, say:"[Survey: all answers. Method + limits at the bottom.]"},
-{who:"Appendix", title:"A2 Statements", t:705, say:"[P&L, cash flow and balance sheet. Cash = loan + capital + retained earnings every year.]"},
-{who:"Appendix", title:"A3 Assumptions", t:705, say:"[Every driver of the monthly model.]"},
-{who:"Appendix", title:"A4 PESTEL", t:705, say:""},
-{who:"Appendix", title:"A5 Porter & SWOT", t:705, say:""},
-{who:"Appendix", title:"A6 Canvas", t:705, say:""},
-{who:"Appendix", title:"A7 Watering model", t:705, say:""},
-{who:"Appendix", title:"A8 Sources", t:705, say:""}
+{who:"Appendix", title:"Appendix", t:710, say:"[Only for questions. Press End, then ← to the slide you need, or click a card.]"},
+{who:"Appendix", title:"A1 Survey", t:710, say:"[Survey: all answers. Method + limits at the bottom.]"},
+{who:"Appendix", title:"A2 Statements", t:710, say:"[P&L, cash flow and balance sheet. Cash = loan + capital + retained earnings every year.]"},
+{who:"Appendix", title:"A3 Assumptions", t:710, say:"[Every driver of the monthly model.]"},
+{who:"Appendix", title:"A4 PESTEL", t:710, say:""},
+{who:"Appendix", title:"A5 Porter & SWOT", t:710, say:""},
+{who:"Appendix", title:"A6 Canvas", t:710, say:""},
+{who:"Appendix", title:"A7 Watering model", t:710, say:""},
+{who:"Appendix", title:"A8 Sources", t:710, say:""}
 ];
