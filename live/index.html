@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="grAIn plant check: photo diagnosis and a 7-day watering plan from your local forecast.">
+<title>grAIn – Plant check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1f8a4c; --green-d:#166b3a; --leaf:#2fb465; --water:#2a7fd4; --sun:#e8901a; --bg:#f4f7f2;
+  --ink:#14241a; --ink-2:#4a5a50; --ink-3:#7b887f; --line:#e1e8df; --card:#ffffff;
+  --yellow:#f2c200; --brown:#9c4a1a; --danger:#c8452d;
+  --r:20px; --r-sm:14px;
+  --shadow:0 1px 2px rgba(20,36,26,.06),0 6px 20px rgba(20,36,26,.06);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --sat:env(safe-area-inset-top,0px); --sab:env(safe-area-inset-bottom,0px);
+  --sal:env(safe-area-inset-left,0px); --sar:env(safe-area-inset-right,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);
+  background:var(--bg);font-size:16px;line-height:1.45;overscroll-behavior-y:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+img,canvas{display:block;max-width:100%}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid rgba(42,127,212,.55);outline-offset:2px;border-radius:12px}
+
+.app{position:relative;max-width:440px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);
+  display:flex;flex-direction:column;padding-left:var(--sal);padding-right:var(--sar)}
+@media (min-width:560px){
+  body{background:radial-gradient(1200px 700px at 20% 0%,#e3f1e4 0%,transparent 60%),radial-gradient(900px 600px at 100% 100%,#e2edf7 0%,transparent 55%),#eef3ec}
+  .app{margin:24px auto;min-height:calc(100dvh - 48px);border-radius:32px;box-shadow:0 30px 80px rgba(20,36,26,.14),0 0 0 1px rgba(20,36,26,.05);overflow:hidden}
+}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(var(--sat) + 10px) 16px 10px;
+  background:rgba(244,247,242,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px)}
+.iconbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--ink);flex:none;transition:background .15s}
+.iconbtn:active{background:rgba(20,36,26,.07)}
+.iconbtn[hidden]{display:none}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:-.02em;flex:1}
+.brand .ai{color:var(--leaf)}
+.brand small{font-size:13px;font-weight:600;color:var(--ink-3);letter-spacing:0;margin-left:2px}
+.logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--leaf),var(--green));display:grid;place-items:center;color:#fff}
+
+main{flex:1;position:relative}
+.screen{padding:4px 16px 24px;display:none}
+.screen.active{display:block;animation:enter .26s var(--ease)}
+.screen.active.back{animation-name:enterBack}
+@keyframes enter{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes enterBack{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+
+h1{font-size:30px;line-height:1.12;letter-spacing:-.03em;margin:8px 0 8px;font-weight:800}
+h2{font-size:19px;letter-spacing:-.02em;margin:0 0 4px;font-weight:800}
+.lead{color:var(--ink-2);margin:0 0 20px;font-size:16px}
+.muted{color:var(--ink-3);font-size:14px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+
+/* hero */
+.hero{position:relative;height:228px;border-radius:28px;margin:6px 0 20px;overflow:hidden;
+  background:radial-gradient(120% 90% at 30% 10%,#dff3e3 0%,#c9ead2 45%,#b2dfc0 100%)}
+.hero > svg{position:absolute;left:0;right:0;top:12px;margin:0 auto}
+.hero .tag{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.85);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--green-d);display:flex;gap:6px;align-items:center}
+
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border-radius:18px;font-weight:700;font-size:17px;
+  padding:0 20px;transition:transform .12s var(--ease),background .15s,box-shadow .15s;position:relative}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(31,138,76,.28)}
+.btn-primary:active{background:var(--green-d)}
+.btn-secondary{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.btn-ghost{color:var(--green-d);min-height:48px;font-size:16px}
+.btn + .btn{margin-top:10px}
+.btn input[type=file]{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.tips{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.tips li{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--ink-2)}
+.tips .dot{flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#e6f2e8;color:var(--green)}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(10,20,14,.38);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:440px;margin:0 auto;background:#fff;border-radius:26px 26px 0 0;
+  padding:10px 16px calc(var(--sab) + 18px);transform:translateY(105%);transition:transform .28s var(--ease);box-shadow:0 -10px 40px rgba(0,0,0,.12)}
+.sheet.open{transform:none}
+.grab{width:40px;height:5px;border-radius:5px;background:#d6ddd5;margin:2px auto 12px}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px}
+.sample{border-radius:18px;overflow:hidden;background:#f1f4ef;text-align:left;transition:transform .12s var(--ease)}
+.sample:active{transform:scale(.97)}
+.sample img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.sample span{display:block;padding:10px 12px 12px;font-weight:700;font-size:14px;line-height:1.25}
+.sample em{display:block;font-style:normal;font-weight:500;color:var(--ink-3);font-size:12px;margin-top:2px}
+
+/* photo analysis */
+.photo{position:relative;border-radius:18px;overflow:hidden;background:#dfe6dc}
+.photo canvas{width:100%;height:auto}
+.photo .ov{position:absolute;inset:0;width:100%;height:100%;transition:opacity .2s}
+.photo .ov.hide{opacity:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.switch{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:15px}
+.switch .track{width:46px;height:28px;border-radius:999px;background:#cfd8cd;position:relative;transition:background .18s;flex:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .18s var(--ease)}
+.switch[aria-checked=true] .track{background:var(--leaf)}
+.switch[aria-checked=true] .track::after{transform:translateX(18px)}
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar-row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar-row .sw{width:12px;height:12px;border-radius:4px}
+.meter{grid-column:1/-1;height:8px;border-radius:8px;background:#edf1ec;overflow:hidden;margin-top:-4px}
+.meter i{display:block;height:100%;border-radius:8px;transition:width .5s var(--ease)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#f4f7f2;border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:20px;letter-spacing:-.02em}
+.stat span{font-size:12px;color:var(--ink-3);font-weight:600}
+.warn{display:flex;gap:10px;background:#fff6e6;color:#7a4a05;border-radius:14px;padding:12px;font-size:14px;margin-top:12px;align-items:flex-start}
+.warn[hidden]{display:none}
+.warn .btn-ghost{min-height:44px;padding:0;color:#7a4a05;text-decoration:underline;font-size:14px;font-weight:700}
+
+/* questions */
+.q{padding:14px 0 6px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.q:first-of-type{border-top:0;padding-top:4px}
+.q h3{font-size:15px;margin:0 0 10px;font-weight:700;display:flex;gap:8px;align-items:center}
+.q h3 .n{width:22px;height:22px;border-radius:7px;background:#e6f2e8;color:var(--green);font-size:12px;display:grid;place-items:center;flex:none}
+.q.missing h3{color:var(--danger)}
+.q.missing h3 .n{background:#fbe5df;color:var(--danger)}
+.q.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 15px;border-radius:999px;background:#f1f4ef;font-size:15px;font-weight:600;color:var(--ink);
+  border:1.5px solid transparent;transition:background .15s,border-color .15s,color .15s,transform .12s var(--ease)}
+.chip:active{transform:scale(.96)}
+.chip[aria-pressed=true]{background:#e3f4e8;border-color:var(--leaf);color:var(--green-d)}
+.hint{font-size:13px;color:var(--ink-3);margin:8px 0 0}
+.sticky-cta{position:sticky;bottom:0;padding:12px 0 calc(var(--sab) + 12px);background:linear-gradient(to top,var(--bg) 70%,rgba(244,247,242,0));margin-top:6px;z-index:3}
+
+/* results */
+.score{display:flex;gap:16px;align-items:center}
+.ring{position:relative;width:112px;height:112px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .val b{font-size:32px;letter-spacing:-.04em;line-height:1;display:block}
+.ring .val span{font-size:11px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.06em}
+.ring circle.fg{transition:stroke-dashoffset .9s var(--ease)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.pill.likely{background:#e3f4e8;color:var(--green-d)}
+.pill.possible{background:#fff1dc;color:#8a5208}
+.pill.retake{background:#fbe5df;color:var(--danger)}
+.diag-title{font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2;margin:6px 0 4px}
+.evidence{font-size:14px;color:var(--ink-2);margin:12px 0 0;padding:12px;background:#f4f7f2;border-radius:14px}
+.actions{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.actions li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.actions .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.actions b{display:block}
+.actions span{color:var(--ink-2);font-size:14px}
+
+.loc{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);flex-wrap:wrap}
+.loc b{color:var(--ink)}
+.linkbtn{color:var(--water);font-weight:700;min-height:44px;padding:0 4px;font-size:14px}
+.src{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;display:inline-block}
+.src.live{background:#e1eefb;color:#1d5fa3}
+.src.cache{background:#fff1dc;color:#8a5208}
+.src.sample{background:#fbe5df;color:var(--danger)}
+.search{margin-top:10px;display:none}
+.search.open{display:block}
+.search input{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);padding:0 14px;font-size:16px;background:#fff;outline:none}
+.search input:focus{border-color:var(--water)}
+.results{list-style:none;margin:8px 0 0;padding:0}
+.results button{width:100%;text-align:left;min-height:48px;padding:8px 12px;border-radius:12px;font-size:15px}
+.results button:active{background:#eef3f8}
+.results small{color:var(--ink-3)}
+
+.days{display:grid;gap:8px;margin-top:12px}
+.day{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#f6f8f5}
+.day.water{background:#eaf3fc}
+.day .d b{display:block;font-size:15px}
+.day .d span{font-size:12px;color:var(--ink-3);font-weight:600}
+.day .wx{font-size:13px;color:var(--ink-2);display:flex;gap:10px;flex-wrap:wrap}
+.day .wx i{font-style:normal;display:inline-flex;gap:3px;align-items:center}
+.act{font-size:14px;font-weight:800;text-align:right;white-space:nowrap}
+.act.w{color:var(--water)}
+.act.s{color:var(--ink-3);font-weight:700;font-size:13px;white-space:normal;max-width:132px;line-height:1.2}
+
+.save{background:linear-gradient(150deg,#1f8a4c,#17703d);color:#fff}
+.save .big{font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.cmp{display:grid;gap:8px;margin-top:14px}
+.cmp .l{display:flex;justify-content:space-between;font-size:13px;font-weight:600;opacity:.92}
+.cmp .t{height:10px;border-radius:10px;background:rgba(255,255,255,.18);overflow:hidden}
+.cmp .t i{display:block;height:100%;border-radius:10px;transition:width .7s var(--ease)}
+
+details{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+summary{list-style:none;min-height:56px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font-weight:700;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary svg{transition:transform .2s var(--ease)}
+details[open] summary svg{transform:rotate(180deg)}
+.how{padding:0 16px 16px;font-size:14px;color:var(--ink-2)}
+.how code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:#f1f4ef;border-radius:8px;padding:8px 10px;display:block;color:var(--ink);white-space:pre-wrap;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--ink-3);font-weight:700;font-size:12px}
+tr.cur td{color:var(--green-d);font-weight:800}
+
+.footer{padding:8px 16px calc(var(--sab) + 18px);text-align:center;font-size:12px;color:var(--ink-3)}
+.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 24px);transform:translate(-50%,20px);background:#14241a;color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease);z-index:30;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.busy{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink-2);font-size:14px;padding:20px 0}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #cfe3d4;border-top-color:var(--green);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <button class="iconbtn" id="backBtn" hidden aria-label="Back">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c0-6 0-9 6-14-7 0-11 3-11 8"/><path d="M12 21c0-4-2-6-6-7"/></svg></span>
+      <span>gr<span class="ai">AI</span>n</span><small>Plant check</small>
+    </div>
+    <button class="iconbtn" id="shareBtn" hidden aria-label="Share result">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <!-- SCREEN 1: SCAN -->
+    <section class="screen active" id="s-scan" aria-labelledby="t-scan">
+      <div class="hero" aria-hidden="true">
+        <svg width="210" height="170" viewBox="0 0 210 170" fill="none">
+          <path d="M28 40V22a8 8 0 018-8h18M156 14h18a8 8 0 018 8v18M182 130v18a8 8 0 01-8 8h-18M54 156H36a8 8 0 01-8-8v-18" stroke="#1f8a4c" stroke-width="5" stroke-linecap="round"/>
+          <path d="M105 140c0-34 4-56 40-86-44-4-70 20-70 52" fill="#2fb465"/>
+          <path d="M105 140c0-34 4-56 40-86" stroke="#1f8a4c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M104 140c-2-22-14-34-38-38 2 22 16 36 38 38z" fill="#1f8a4c"/>
+          <circle cx="128" cy="88" r="5" fill="#e8901a"/><circle cx="118" cy="74" r="3.5" fill="#f2c200"/>
+          <path d="M70 140h70" stroke="#166b3a" stroke-width="4" stroke-linecap="round"/>
+          <path d="M160 92c0 6-5 10-10 10s-10-4-10-10c0-7 10-18 10-18s10 11 10 18z" fill="#2a7fd4"/>
+        </svg>
+        <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Your photo never leaves your phone</span>
+      </div>
+      <h1 id="t-scan">Scan a plant</h1>
+      <p class="lead">grAIn analyses leaf colour in your photo, then builds a 7‑day watering plan from your local weather forecast.</p>
+
+      <label class="btn btn-primary" id="cameraBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V9a1 1 0 011-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>
+        Take a photo
+        <input type="file" accept="image/*" capture="environment" id="cameraInput" aria-label="Take a photo">
+      </label>
+      <label class="btn btn-secondary" id="galleryBtn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>
+        Choose from gallery
+        <input type="file" accept="image/*" id="galleryInput" aria-label="Choose from gallery">
+      </label>
+      <button class="btn btn-ghost" id="sampleBtn" type="button">Try a sample photo</button>
+
+      <ul class="tips">
+        <li><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg></span><span><b>Daylight, no flash.</b> Colour is what grAIn measures, so natural light gives the most accurate result.</span></li>
+        <li><span class="dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></svg></span><span><b>Fill the frame with leaves.</b> Get close to the part that worries you.</span></li>
+      </ul>
+    </section>
+
+    <!-- SCREEN 2: CHECK -->
+    <section class="screen" id="s-check" aria-labelledby="t-check">
+      <h1 id="t-check" style="font-size:24px">Photo analysis</h1>
+      <div class="card" style="padding:12px">
+        <div class="photo" id="photoBox">
+          <canvas id="photoCanvas" aria-label="Your plant photo"></canvas>
+          <canvas id="overlayCanvas" class="ov" aria-hidden="true"></canvas>
+        </div>
+        <div class="row" style="margin-top:6px">
+          <button class="switch" id="ovToggle" role="switch" aria-checked="true"><span class="track"></span>Damage overlay</button>
+          <span class="muted" id="ovLegend" style="font-size:12px">yellow = yellowing · red = brown</span>
+        </div>
+        <div class="bars" id="bars"></div>
+        <div class="stats">
+          <div class="stat"><b id="stCover">–</b><span>Plant in frame</span></div>
+          <div class="stat"><b id="stExg">–</b><span>Greenness (ExG)</span></div>
+        </div>
+        <div class="warn" id="lowWarn" hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="flex:none;margin-top:1px"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18v.5"/></svg>
+          <div><b>Not much plant in this photo.</b> For a reliable result, retake it closer to the leaves.<br><button class="btn-ghost" id="retakeBtn" type="button">Retake photo</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>A few quick questions</h2>
+        <p class="muted" style="margin:0 0 8px">They refine the diagnosis and size the watering plan.</p>
+        <div class="q" id="q-plant"><h3><span class="n">1</span>What plant is it?</h3><div class="chips" data-q="plant"></div></div>
+        <div class="q" id="q-where"><h3><span class="n">2</span>Where does it grow?</h3><div class="chips" data-q="where"></div></div>
+        <div class="q" id="q-size"><h3><span class="n">3</span><span id="sizeTitle">How big is the pot?</span></h3><div class="chips" data-q="size"></div><p class="hint" id="sizeHint">Choose where it grows first.</p></div>
+        <div class="q" id="q-soil"><h3><span class="n">4</span>Finger test: push a finger 2&nbsp;cm into the soil</h3><div class="chips" data-q="soil"></div></div>
+      </div>
+      <div class="sticky-cta"><button class="btn btn-primary" id="planBtn" type="button">Get diagnosis &amp; watering plan</button></div>
+    </section>
+
+    <!-- SCREEN 3: RESULT -->
+    <section class="screen" id="s-result" aria-labelledby="t-result">
+      <h1 id="t-result" class="sr">Your result</h1>
+      <div class="card">
+        <div class="score">
+          <div class="ring" id="ring">
+            <svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" stroke="#edf1ec" stroke-width="11" fill="none"/><circle class="fg" id="ringFg" cx="56" cy="56" r="48" stroke="#2fb465" stroke-width="11" fill="none" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg>
+            <div class="val"><div><b id="scoreVal">–</b><span>Health</span></div></div>
+          </div>
+          <div style="min-width:0">
+            <span class="pill" id="confPill">–</span>
+            <div class="diag-title" id="diagTitle">–</div>
+            <div class="muted" id="diagPlant"></div>
+          </div>
+        </div>
+        <p style="margin:12px 0 0;font-size:15px" id="diagText"></p>
+        <div class="evidence" id="evidence"></div>
+      </div>
+
+      <div class="card">
+        <h2>What to do now</h2>
+        <ol class="actions" id="actions"></ol>
+      </div>
+
+      <div class="card" id="planCard">
+        <div class="row" style="align-items:flex-start">
+          <div><h2>7‑day watering plan</h2><span class="src live" id="srcBadge">Live forecast</span></div>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="#2a7fd4" aria-hidden="true"><path d="M12 2.5s7 7.6 7 12.5a7 7 0 01-14 0c0-4.9 7-12.5 7-12.5z"/></svg>
+        </div>
+        <div class="loc" style="margin-top:8px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span id="locText">Locating…</span>
+          <button class="linkbtn" id="cityBtn" type="button">Change city</button>
+        </div>
+        <div class="search" id="searchBox">
+          <label class="sr" for="cityInput">Search a city</label>
+          <input id="cityInput" type="search" placeholder="Search a city, e.g. Barcelona" autocomplete="off" enterkeyhint="search">
+          <ul class="results" id="cityResults"></ul>
+          <button class="linkbtn" id="gpsBtn" type="button">Use my current location</button>
+        </div>
+        <div id="daysWrap"><div class="busy"><span class="spin"></span>Loading the forecast…</div></div>
+      </div>
+
+      <div class="card save" id="saveCard">
+        <div style="font-size:14px;font-weight:700;opacity:.9">Water saved this week</div>
+        <div class="big" id="saveBig">–</div>
+        <div style="font-size:14px;opacity:.9" id="saveSub"></div>
+        <div class="cmp">
+          <div><div class="l"><span>grAIn plan</span><span id="cmpSmart">–</span></div><div class="t"><i id="barSmart" style="width:0;background:#9fe0b7"></i></div></div>
+          <div><div class="l"><span>Fixed timer, every day</span><span id="cmpBase">–</span></div><div class="t"><i id="barBase" style="width:0;background:rgba(255,255,255,.75)"></i></div></div>
+        </div>
+      </div>
+
+      <details id="howBox">
+        <summary>How we calculate <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="how" id="howBody"></div>
+      </details>
+
+      <button class="btn btn-primary" id="againBtn" type="button">Scan another plant</button>
+      <button class="btn btn-ghost" id="editBtn" type="button">Change my answers</button>
+    </section>
+  </main>
+
+  <footer class="footer">Weather: Open-Meteo · Watering model: FAO-56</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="t-sheet" inert>
+  <div class="grab"></div>
+  <div class="row"><h2 id="t-sheet">Try a sample photo</h2><button class="iconbtn" id="sheetClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="muted" style="margin:0">Real photos, analysed exactly like your own.</p>
+  <div class="samples">
+    <button class="sample" data-src="samples/basil-healthy.jpg" data-plant="basil" type="button"><img src="samples/basil-healthy.jpg" alt="Basil plants in terracotta pots" loading="lazy"><span>Basil in pots<em>Looks healthy</em></span></button>
+    <button class="sample" data-src="samples/tomato-leaf-spot.jpg" data-plant="tomato" type="button"><img src="samples/tomato-leaf-spot.jpg" alt="Tomato leaves with brown spots" loading="lazy"><span>Tomato leaves<em>Brown spots, yellow halos</em></span></button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const store = {
+  get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+};
+
+/* ---------------- data ---------------- */
+const PLANTS = [
+  // kc: FAO-56 mid-season crop coefficient; raw: readily-available water (mm) before stress, for a large pot
+  {id:'tomato',   name:'Tomato',            kc:1.15, raw:8,  succ:false},
+  {id:'basil',    name:'Basil',             kc:1.00, raw:6,  succ:false},
+  {id:'lemon',    name:'Lemon tree',        kc:0.70, raw:12, succ:false},
+  {id:'olive',    name:'Olive',             kc:0.65, raw:16, succ:false},
+  {id:'geranium', name:'Geranium',          kc:0.85, raw:9,  succ:false},
+  {id:'lavender', name:'Lavender',          kc:0.50, raw:16, succ:false},
+  {id:'succulent',name:'Succulent / cactus',kc:0.35, raw:24, succ:true},
+  {id:'monstera', name:'Monstera / indoor', kc:0.80, raw:10, succ:false},
+  {id:'lawn',     name:'Lawn patch',        kc:0.95, raw:10, succ:false},
+  {id:'other',    name:'Other',             kc:0.85, raw:10, succ:false}
+];
+const WHERE = [
+  {id:'balcony', name:'Balcony pot', outdoor:true,  pot:true},
+  {id:'garden',  name:'Garden bed',  outdoor:true,  pot:false},
+  {id:'indoors', name:'Indoors',     outdoor:false, pot:true}
+];
+const SIZES_POT = [
+  {id:'s', name:'Small (≤ 20 cm)', area:0.05, rawF:0.6},
+  {id:'m', name:'Medium (20–35 cm)', area:0.10, rawF:0.8},
+  {id:'l', name:'Large (> 35 cm)', area:0.20, rawF:1.0}
+];
+const SIZES_BED = [
+  {id:'1', name:'1 m²', area:1, rawF:1.3},
+  {id:'3', name:'3 m²', area:3, rawF:1.3},
+  {id:'6', name:'6 m²', area:6, rawF:1.3},
+  {id:'15', name:'15 m²', area:15, rawF:1.3}
+];
+const SOIL = [
+  {id:'dry', name:'Dry'}, {id:'moist', name:'Slightly moist'}, {id:'wet', name:'Wet'}
+];
+const INDOOR_F = 0.4;      // indoor evaporative demand ≈ 40 % of outdoor ET0
+const RAIN_EFF = 0.8;      // effective rainfall fraction
+const MADRID = {lat:40.4168, lon:-3.7038, name:'Madrid'};
+
+const state = { analysis:null, img:null, answers:{}, loc:null, locNote:'', wx:null, sampleName:'' };
+
+/* ---------------- navigation ---------------- */
+let current = 's-scan';
+const order = ['s-scan','s-check','s-result'];
+function go(id){
+  const back = order.indexOf(id) < order.indexOf(current);
+  $$('.screen').forEach(s => s.classList.remove('active','back'));
+  const el = document.getElementById(id);
+  el.classList.add('active'); if (back) el.classList.add('back');
+  current = id;
+  $('#backBtn').hidden = id === 's-scan';
+  $('#shareBtn').hidden = !(id === 's-result' && navigator.share);
+  window.scrollTo(0,0);
+  const h = el.querySelector('h1'); if (h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+}
+$('#backBtn').addEventListener('click', () => go(current === 's-result' ? 's-check' : 's-scan'));
+
+let toastT;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------------- sample sheet ---------------- */
+function sheet(open){
+  $('#sheet').classList.toggle('open', open); $('#scrim').classList.toggle('open', open);
+  const sh = $('#sheet');
+  if (!open && sh.contains(document.activeElement)) $('#sampleBtn').focus({preventScroll:true});
+  sh.inert = !open;
+  if (open) setTimeout(() => $('#sheetClose').focus({preventScroll:true}), 50);
+}
+$('#sampleBtn').addEventListener('click', () => sheet(true));
+$('#sheetClose').addEventListener('click', () => sheet(false));
+$('#scrim').addEventListener('click', () => sheet(false));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') sheet(false); });
+$$('.sample').forEach(b => b.addEventListener('click', () => {
+  sheet(false);
+  state.sampleName = b.querySelector('span').firstChild.textContent.trim();
+  loadImage(b.dataset.src, b.dataset.plant);
+}));
+
+/* ---------------- image input ---------------- */
+function onFile(e){
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  if (!/^image\//.test(f.type) && !/\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name)) { toast('Please choose an image file.'); return; }
+  state.sampleName = '';
+  const url = URL.createObjectURL(f);
+  loadImage(url, null, () => URL.revokeObjectURL(url));
+}
+$('#cameraInput').addEventListener('change', onFile);
+$('#galleryInput').addEventListener('change', onFile);
+$('#retakeBtn').addEventListener('click', () => go('s-scan'));
+
+function loadImage(src, presetPlant, done){
+  const img = new Image();
+  img.onload = () => {
+    try {
+      state.img = img;
+      state.analysis = analyse(img);
+      drawPhoto();
+      renderAnalysis();
+      resetAnswers(presetPlant);
+      go('s-check');
+      ensureWeather();
+    } catch(err){ console.warn(err); toast('Could not read this photo. Try another one.'); }
+    if (done) done();
+  };
+  img.onerror = () => { toast('This image format is not supported here. Try a JPG or PNG.'); if (done) done(); };
+  img.src = src;
+}
+
+/* ---------------- colour analysis ---------------- */
+function rgb2hsv(r,g,b){
+  r/=255; g/=255; b/=255;
+  const mx = Math.max(r,g,b), mn = Math.min(r,g,b), d = mx - mn;
+  let h = 0;
+  if (d){ if (mx === r) h = ((g-b)/d) % 6; else if (mx === g) h = (b-r)/d + 2; else h = (r-g)/d + 4; h *= 60; if (h < 0) h += 360; }
+  return [h, mx ? d/mx : 0, mx];
+}
+// classes: 0 background, 1 healthy green, 2 yellow (chlorosis), 3 brown / necrotic
+const T = {
+  vMin:0.13,            // darker = shadow → ignored
+  sMin:0.16,            // greyer = wall, sky, pot, glare → ignored
+  green:[64,175],       // hue range (deg)
+  yellow:[40,64], ySat:0.28, yVal:0.35,
+  brown:[8,40],  bSat:0.25, bValMax:0.62,
+  redBrownValMax:0.45   // very dark red-brown (hue < 8) also counts as necrotic
+};
+function analyse(img){
+  const MAX = 256;
+  const k = Math.min(1, MAX / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.max(1, Math.round(img.naturalWidth * k)), h = Math.max(1, Math.round(img.naturalHeight * k));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d', {willReadFrequently:true});
+  ctx.drawImage(img, 0, 0, w, h);
+  const px = ctx.getImageData(0, 0, w, h).data;
+  const N = w*h, cls = new Uint8Array(N);
+  for (let i = 0; i < N; i++){
+    const [hh, s, v] = rgb2hsv(px[i*4], px[i*4+1], px[i*4+2]);
+    let c0 = 0;
+    if (v < T.vMin || s < T.sMin) c0 = 0;
+    else if (hh >= T.green[0] && hh <= T.green[1]) c0 = 1;
+    else if (hh >= T.yellow[0] && hh < T.yellow[1] && s >= T.ySat && v >= T.yVal) c0 = 2;
+    else if (hh >= T.brown[0] && hh < T.brown[1] && s >= T.bSat && v <= T.bValMax) c0 = 3;
+    else if ((hh < T.brown[0] || hh > 335) && s >= 0.35 && v <= T.redBrownValMax) c0 = 3;
+    cls[i] = c0;
+  }
+  // Keep yellow/brown regions only when they sit on a plant: connected components of
+  // classes 2|3 must be mostly bordered by green. This rejects soil, pots, wood, walls.
+  let greenCount = 0; for (let i = 0; i < N; i++) if (cls[i] === 1) greenCount++;
+  const seen = new Uint8Array(N), stack = new Int32Array(N);
+  let spots = 0, edges = 0, lesions = 0;
+  for (let i = 0; i < N; i++){
+    if (seen[i] || (cls[i] !== 2 && cls[i] !== 3)) continue;
+    let sp = 0, members = [], nG = 0, nAll = 0, nBrown = 0;
+    stack[sp++] = i; seen[i] = 1;
+    while (sp){
+      const p = stack[--sp]; members.push(p); if (cls[p] === 3) nBrown++;
+      const x = p % w, y = (p / w) | 0;
+      const nb = [x>0?p-1:-1, x<w-1?p+1:-1, y>0?p-w:-1, y<h-1?p+w:-1];
+      for (const q of nb){
+        if (q < 0){ nAll++; continue; }          // image border counts as non-green
+        const cq = cls[q];
+        if (cq === 2 || cq === 3){ if (!seen[q]){ seen[q] = 1; stack[sp++] = q; } }
+        else { nAll++; if (cq === 1) nG++; }
+      }
+    }
+    const area = members.length, ratio = nAll ? nG / nAll : 0, brownShare = nBrown / area;
+    const soilLike = brownShare > 0.6 && area > 0.3 * greenCount && ratio < 0.5;
+    const keep = area >= 4 && ratio >= 0.25 && !soilLike;
+    if (!keep){ for (const p of members) cls[p] = 0; }
+    else { if (ratio >= 0.6) spots++; else edges++; if (nBrown >= 6) lesions++; }
+  }
+  let G = 0, Y = 0, B = 0, exgSum = 0;
+  for (let i = 0; i < N; i++){
+    const c0 = cls[i]; if (!c0) continue;
+    if (c0 === 1) G++; else if (c0 === 2) Y++; else B++;
+    const r = px[i*4], g = px[i*4+1], b = px[i*4+2], sum = r+g+b || 1;
+    exgSum += (2*g - r - b) / sum;                      // ExG on chromatic coordinates
+  }
+  const P = G + Y + B;
+  const pct = n => P ? 100 * n / P : 0;
+  const g = pct(G), y = pct(Y), b = pct(B);
+  const exg = P ? exgSum / P : 0;
+  const damage = y + 2 * b;                              // brown weighs double: dead tissue
+  let score = 100 - 70 * (1 - Math.exp(-damage / 15));
+  if (P && exg < 0.04) score -= 6;                       // dull, washed-out foliage
+  score -= Math.min(15, 3 * lesions);                   // each distinct brown lesion
+  score = Math.round(Math.max(5, Math.min(98, score)));
+  // overlay mask (yellow & brown pixels)
+  const ov = document.createElement('canvas'); ov.width = w; ov.height = h;
+  const octx = ov.getContext('2d'); const od = octx.createImageData(w, h);
+  for (let i = 0; i < N; i++){
+    if (cls[i] === 2){ od.data[i*4]=255; od.data[i*4+1]=214; od.data[i*4+2]=0;  od.data[i*4+3]=235; }
+    else if (cls[i] === 3){ od.data[i*4]=230; od.data[i*4+1]=40; od.data[i*4+2]=40; od.data[i*4+3]=235; }
+  }
+  octx.putImageData(od, 0, 0);
+  return { w, h, green:g, yellow:y, brown:b, coverage:100 * P / N, exg, damage, score, spots, edges, lesions, plantPx:P, mask:ov };
+}
+
+function drawPhoto(){
+  const img = state.img, a = state.analysis;
+  const maxW = 900, k = Math.min(1, maxW / img.naturalWidth);
+  const W = Math.round(img.naturalWidth * k), H = Math.round(img.naturalHeight * k);
+  const pc = $('#photoCanvas'), oc = $('#overlayCanvas');
+  pc.width = W; pc.height = H; oc.width = W; oc.height = H;
+  pc.getContext('2d').drawImage(img, 0, 0, W, H);
+  const o = oc.getContext('2d'); o.clearRect(0,0,W,H);
+  o.imageSmoothingEnabled = false;
+  o.drawImage(a.mask, 0, 0, W, H);
+}
+$('#ovToggle').addEventListener('click', e => {
+  const on = e.currentTarget.getAttribute('aria-checked') !== 'true';
+  e.currentTarget.setAttribute('aria-checked', String(on));
+  $('#overlayCanvas').classList.toggle('hide', !on);
+});
+
+function renderAnalysis(){
+  const a = state.analysis;
+  const rows = [
+    ['Healthy green', a.green, '#2fb465'],
+    ['Yellowing (chlorosis)', a.yellow, '#f2c200'],
+    ['Brown / dead tissue', a.brown, '#e52828']
+  ];
+  $('#bars').innerHTML = rows.map(([l,v,c]) =>
+    `<div class="bar-row"><span class="sw" style="background:${c}"></span><span>${l}</span><b>${fmtPct(v)}</b><div class="meter"><i style="width:0;background:${c}" data-w="${Math.min(100,v).toFixed(1)}"></i></div></div>`).join('') +
+    `<p class="hint" style="margin:0">Share of the plant area grAIn detected in the photo.</p>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => $$('#bars .meter i').forEach(i => i.style.width = i.dataset.w + '%')));
+  $('#stCover').textContent = Math.round(a.coverage) + ' %';
+  $('#stExg').textContent = a.exg.toFixed(2);
+  $('#lowWarn').hidden = a.coverage >= 8;
+  $('#ovToggle').setAttribute('aria-checked','true'); $('#overlayCanvas').classList.remove('hide');
+}
+const fmtPct = v => (v > 0 && v < 10 ? v.toFixed(1) : Math.round(v)) + '\u00a0%';
+
+/* ---------------- questions ---------------- */
+function chipGroup(q, items){
+  const box = document.querySelector(`.chips[data-q="${q}"]`);
+  box.innerHTML = items.map(it => `<button class="chip" type="button" data-v="${it.id}" aria-pressed="${state.answers[q] === it.id}">${it.name}</button>`).join('');
+}
+function sizeItems(){ const w = state.answers.where; return !w ? [] : (w === 'garden' ? SIZES_BED : SIZES_POT); }
+function renderSize(){
+  const w = state.answers.where;
+  $('#sizeTitle').textContent = w === 'garden' ? 'How big is the bed?' : 'How big is the pot?';
+  $('#sizeHint').textContent = w ? (w === 'garden' ? 'Area of soil you water.' : 'Diameter at the top of the pot.') : 'Choose where it grows first.';
+  chipGroup('size', sizeItems());
+}
+function resetAnswers(presetPlant){
+  state.answers = {};
+  if (presetPlant) state.answers.plant = presetPlant;
+  chipGroup('plant', PLANTS); chipGroup('where', WHERE); chipGroup('soil', SOIL); renderSize();
+  $$('.q').forEach(q => q.classList.remove('missing'));
+}
+document.addEventListener('click', e => {
+  const chip = e.target.closest('.chip'); if (!chip) return;
+  const q = chip.parentElement.dataset.q, v = chip.dataset.v;
+  state.answers[q] = v;
+  chip.parentElement.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+  document.getElementById('q-' + q).classList.remove('missing');
+  if (q === 'where'){
+    if (state.answers.size && !sizeItems().some(s => s.id === state.answers.size)) delete state.answers.size;
+    renderSize();
+  }
+  if (current === 's-result') computeAndRender();
+});
+$('#planBtn').addEventListener('click', () => {
+  const missing = ['plant','where','size','soil'].filter(q => !state.answers[q]);
+  if (missing.length){
+    missing.forEach(q => document.getElementById('q-' + q).classList.add('missing'));
+    const el = document.getElementById('q-' + missing[0]);
+    el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'center'});
+    el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+    toast(missing.length === 1 ? 'One question left' : missing.length + ' questions left');
+    return;
+  }
+  computeAndRender();
+  go('s-result');
+});
+$('#editBtn').addEventListener('click', () => go('s-check'));
+$('#againBtn').addEventListener('click', () => { state.analysis = null; state.img = null; go('s-scan'); });
+
+/* ---------------- location & weather ---------------- */
+function getPosition(){
+  return new Promise(resolve => {
+    if (!('geolocation' in navigator)) return resolve(null);
+    let done = false;
+    const t = setTimeout(() => { if (!done){ done = true; resolve(null); } }, 8000);
+    navigator.geolocation.getCurrentPosition(
+      p => { if (!done){ done = true; clearTimeout(t); resolve({lat:p.coords.latitude, lon:p.coords.longitude, name:'Your location'}); } },
+      () => { if (!done){ done = true; clearTimeout(t); resolve(null); } },
+      {enableHighAccuracy:false, timeout:7500, maximumAge:600000});
+  });
+}
+let wxPromise = null;
+function ensureWeather(){
+  if (state.wx || wxPromise) return wxPromise;
+  wxPromise = (async () => {
+    const pos = await getPosition();
+    if (pos){ state.loc = pos; state.locNote = ''; }
+    else { state.loc = {...MADRID}; state.locNote = 'Using Madrid – location not shared'; }
+    await loadForecast();
+  })().finally(() => { wxPromise = null; });
+  return wxPromise;
+}
+async function fetchJSON(url, ms = 8000){
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), ms);
+  try { const r = await fetch(url, {signal:ctl.signal}); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+async function loadForecast(){
+  const {lat, lon} = state.loc;
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(4)}&longitude=${lon.toFixed(4)}&daily=temperature_2m_max,precipitation_sum,precipitation_probability_max,et0_fao_evapotranspiration&timezone=auto&forecast_days=7`;
+  try {
+    const j = await fetchJSON(url);
+    const d = j.daily;
+    if (!d || !d.time || d.time.length < 7) throw new Error('bad payload');
+    state.wx = { source:'live', fetched:Date.now(), loc:{...state.loc}, days: d.time.map((t,i) => ({
+      date:t, tmax:num(d.temperature_2m_max[i]), rain:num(d.precipitation_sum[i]), prob:num(d.precipitation_probability_max[i]), et0:num(d.et0_fao_evapotranspiration[i]) })) };
+    store.set('grain.wx', state.wx);
+  } catch(err){
+    const cached = store.get('grain.wx');
+    if (cached && cached.days && cached.days.length >= 7){ state.wx = {...cached, source:'cache'}; }
+    else { state.wx = sampleWeek(); }
+  }
+  if (current === 's-result') computeAndRender();
+}
+const num = v => (typeof v === 'number' && isFinite(v)) ? v : 0;
+function sampleWeek(){
+  const base = new Date(); base.setHours(12,0,0,0);
+  const tmax = [16,15,13,12,14,16,17], rain = [0,0,4.2,6.8,0.6,0,0], prob = [5,10,70,85,40,10,5], et0 = [1.6,1.5,0.9,0.7,1.1,1.5,1.7];
+  return { source:'sample', fetched:Date.now(), loc:{...MADRID}, days: tmax.map((t,i) => {
+    const d = new Date(base); d.setDate(base.getDate() + i);
+    return { date: d.toISOString().slice(0,10), tmax:t, rain:rain[i], prob:prob[i], et0:et0[i] }; }) };
+}
+
+// city search
+$('#cityBtn').addEventListener('click', () => {
+  const box = $('#searchBox'); const open = !box.classList.contains('open');
+  box.classList.toggle('open', open);
+  $('#cityBtn').textContent = open ? 'Close' : 'Change city';
+  if (open) $('#cityInput').focus();
+});
+let searchT, searchSeq = 0;
+$('#cityInput').addEventListener('input', e => {
+  clearTimeout(searchT);
+  const q = e.target.value.trim();
+  if (q.length < 2){ $('#cityResults').innerHTML = ''; return; }
+  searchT = setTimeout(() => searchCity(q), 300);
+});
+$('#cityInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); clearTimeout(searchT); const q = e.target.value.trim(); if (q.length >= 2) searchCity(q); } });
+async function searchCity(q){
+  const seq = ++searchSeq;
+  const ul = $('#cityResults');
+  ul.innerHTML = '<li class="muted" style="padding:10px 12px">Searching…</li>';
+  try {
+    const j = await fetchJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=5&language=en&format=json`, 6000);
+    if (seq !== searchSeq) return;
+    const res = j.results || [];
+    if (!res.length){ ul.innerHTML = '<li class="muted" style="padding:10px 12px">No city found.</li>'; return; }
+    ul.innerHTML = res.map((r,i) => `<li><button type="button" data-i="${i}">${esc(r.name)} <small>${esc([r.admin1, r.country].filter(Boolean).join(', '))}</small></button></li>`).join('');
+    ul.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+      const r = res[+b.dataset.i];
+      setLocation({lat:r.latitude, lon:r.longitude, name:r.name + (r.country_code ? ', ' + r.country_code : '')}, '');
+    }));
+  } catch(err){
+    if (seq !== searchSeq) return;
+    ul.innerHTML = '<li class="muted" style="padding:10px 12px">No connection – city search unavailable.</li>';
+  }
+}
+$('#gpsBtn').addEventListener('click', async () => {
+  $('#gpsBtn').textContent = 'Locating…';
+  const pos = await getPosition();
+  $('#gpsBtn').textContent = 'Use my current location';
+  if (pos) setLocation(pos, '');
+  else toast('Location unavailable – allow location access or search a city.');
+});
+async function setLocation(loc, note){
+  state.loc = loc; state.locNote = note; state.wx = null;
+  $('#searchBox').classList.remove('open'); $('#cityBtn').textContent = 'Change city';
+  $('#cityInput').value = ''; $('#cityResults').innerHTML = '';
+  $('#daysWrap').innerHTML = '<div class="busy"><span class="spin"></span>Loading the forecast…</div>';
+  $('#locText').innerHTML = `<b>${esc(loc.name)}</b>`;
+  await loadForecast();
+}
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------------- watering model (FAO-56 soil water balance) ---------------- */
+function plan(){
+  const A = state.answers, p = PLANTS.find(x => x.id === A.plant), w = WHERE.find(x => x.id === A.where);
+  const sz = sizeItems().find(x => x.id === A.size);
+  const days = state.wx.days.slice(0,7);
+  const raw = p.raw * sz.rawF;                         // mm the root zone can lose before stress
+  const indoorF = w.outdoor ? 1 : INDOOR_F;
+  let deficit = A.soil === 'dry' ? raw : A.soil === 'moist' ? raw * 0.5 : 0;
+  const start = deficit;
+  const out = []; let total = 0, peak = 0;
+  days.forEach((d, i) => {
+    const etc = d.et0 * p.kc * indoorF;                // crop water need (mm)
+    const eff = w.outdoor ? RAIN_EFF * d.rain : 0;      // effective rain (mm)
+    peak = Math.max(peak, etc);
+    deficit = Math.max(0, deficit + etc - eff);
+    const next = days[i+1];
+    const rainTomorrow = w.outdoor && next && next.prob >= 60 && RAIN_EFF * next.rain >= 0.5 * deficit;
+    let action, litres = 0;
+    if (deficit >= raw && !(rainTomorrow && deficit < 1.5 * raw)){
+      litres = deficit * sz.area;                      // 1 mm on 1 m² = 1 L
+      action = 'water'; total += litres; deficit = 0;
+    } else if (deficit >= raw) action = 'rain-next';
+    else if (w.outdoor && eff >= etc && d.rain >= 0.5) action = 'rain';
+    else action = 'moist';
+    out.push({...d, etc, eff, action, litres, deficit});
+  });
+  // naive baseline: a fixed timer gives the same dose every day, sized for the week's peak need, ignoring rain
+  const baseline = (7 * peak + start) * sz.area;   // same starting soil: both refill a dry pot first
+  return {days:out, total, baseline, raw, p, w, sz, indoorF};
+}
+
+/* ---------------- diagnosis ---------------- */
+function diagnose(tmaxPeak){
+  const a = state.analysis, A = state.answers, p = PLANTS.find(x => x.id === A.plant);
+  const soil = A.soil, indoor = A.where === 'indoors', succ = p.succ, hot = tmaxPeak >= 30;
+  const y = a.yellow, b = a.brown;
+  const name = p.name.toLowerCase();
+  const ev = [`${fmtPct(a.green)} healthy green`, `${fmtPct(y)} yellowing`, `${fmtPct(b)} brown`, `soil ${SOIL.find(s=>s.id===soil).name.toLowerCase()}`];
+  if (!indoor && state.wx) ev.push(`max ${Math.round(tmaxPeak)}\u00a0°C this week`);
+  const R = (title, conf, text, actions) => ({title, conf, text, actions, evidence: ev.join(' · ')});
+  const waterAct = soil === 'wet'
+    ? ['Hold off watering', 'Let the top 2–3 cm dry before the next watering; the plan below already accounts for wet soil.']
+    : ['Follow the 7‑day plan', 'Water only on the days marked below, slowly at the base, early morning.'];
+
+  if (a.coverage < 8 || a.plantPx < 300){
+    return R('Retake the photo closer', 'retake',
+      `grAIn found plant tissue in only ${Math.round(a.coverage)} % of the photo, which is too little for a reliable colour check. The watering plan below still uses your answers.`,
+      [['Get closer', 'Fill most of the frame with leaves, including the damaged ones.'], ['Use daylight', 'Avoid flash and strong backlight; colour is what grAIn measures.'], waterAct]);
+  }
+  const spotty = a.lesions >= 2 || a.spots >= a.edges;
+  if (a.damage < 4 && b < 1.5 && a.lesions >= 2 && b >= 0.3){
+    return R('Fungal leaf spot (early)', 'possible',
+      `Most of the ${name} is healthy green, but grAIn found ${a.lesions} small brown lesions inside green leaf tissue. That pattern can be the start of a fungal leaf spot.`,
+      [['Remove the spotted leaves', 'Cut them off and bin them; clean the scissors after.'], ['Water the soil, not the leaves', 'Water at the base in the morning so the foliage stays dry.'], ['Rescan in 3–4 days', 'If the spots grow or multiply, it is spreading.']]);
+  }
+  if (a.damage < 4 && b < 1.5){
+    return R(`Looks healthy`, a.damage < 2 ? 'likely' : 'possible',
+      `Most of the leaf area is a healthy green and grAIn found no significant yellowing or brown tissue on this ${name}.`,
+      [waterAct, succ ? ['Lots of light', 'Succulents want 4–6 h of direct sun; rotate the pot every week.'] : indoor ? ['Bright, indirect light', 'Keep it near a window, away from radiators.'] : ['Mulch the soil', 'A 3–5 cm layer of mulch or bark cuts evaporation by up to a third.'],
+       ['Check again next week', 'Rescan the same leaves to catch changes early.']]);
+  }
+  const yellowLed = y >= b * 1.3 && !(a.lesions >= 2 && b >= 0.5);   // yellow halos around brown lesions = leaf spot, not chlorosis
+  if (yellowLed){
+    if (soil === 'wet' || (succ && soil !== 'dry')){
+      return R('Overwatering', y >= 8 ? 'likely' : 'possible',
+        `Yellowing leaves on ${soil === 'wet' ? 'wet' : 'still-moist'} soil usually means the roots are short of oxygen: too much water, or poor drainage.`,
+        [['Stop watering until dry', 'Wait until the top 3 cm of soil feel dry; the plan below skips days accordingly.'], ['Check drainage', indoor || A.where === 'balcony' ? 'Empty the saucer and make sure the pot has holes; repot into gritty mix if it stays soggy.' : 'Loosen compacted soil and avoid watering on rainy days.'], ['Remove yellow leaves', 'Cut fully yellow leaves; they will not turn green again.']]);
+    }
+    if (soil === 'dry'){
+      return R('Underwatering (drought stress)', y >= 8 ? 'possible' : 'possible',
+        `Yellowing on dry soil points to water stress; nitrogen deficiency is also possible if older, lower leaves yellow first.`,
+        [['Water deeply today', 'Soak until water drains out, then follow the plan below instead of small daily sips.'], ['Mulch', 'Cover the soil to slow drying between waterings.'], ['Feed lightly', 'If lower leaves keep yellowing after a week, add a balanced fertiliser (N-P-K).']]);
+    }
+    return R('Nitrogen deficiency', y >= 8 ? 'possible' : 'possible',
+      `Uniform yellowing with correctly moist soil is often a lack of nitrogen, especially on older leaves. Too little light can look similar${indoor ? ', and is common indoors' : ''}.`,
+      [['Feed the plant', 'Use a balanced or nitrogen-rich fertiliser at half strength, then every 2 weeks.'], indoor ? ['More light', 'Move it closer to a bright window.'] : ['Check the oldest leaves', 'If yellowing starts at the bottom and moves up, nitrogen is the likely cause.'], waterAct]);
+  }
+  // brown-led
+  if (spotty && (a.lesions >= 3 || soil !== 'dry')){
+    return R('Fungal leaf spot', b >= 3 || a.spots >= 3 ? 'likely' : 'possible',
+      `Brown spots${y >= 2 ? ' with yellow halos' : ''} surrounded by green tissue match a fungal leaf spot (e.g. early blight or Septoria on tomato).`,
+      [['Remove spotted leaves', 'Cut them off and bin them (not in compost); clean scissors after.'], ['Water the soil, not the leaves', 'Wet foliage spreads spores; water at the base in the morning so leaves stay dry.'], ['Improve airflow', 'Space plants and remove lower leaves touching the soil; a copper-based fungicide can help if it spreads.']]);
+  }
+  if (soil === 'dry' || hot){
+    return R(hot ? 'Heat stress / underwatering' : 'Underwatering (leaf scorch)', b >= 4 && soil === 'dry' ? 'likely' : 'possible',
+      `Brown, dry tissue ${spotty ? 'patches' : 'on leaf edges'} with ${soil === 'dry' ? 'dry soil' : 'hot weather'} usually means the plant loses water faster than its roots can supply.`,
+      [['Water deeply, early morning', 'Then follow the plan below; it adds water on hot, dry days.'], hot && !indoor ? ['Give afternoon shade', 'A shade cloth or moving the pot cuts leaf temperature on days above 30 °C.'] : ['Mulch the soil', 'Keeps the root zone cooler and moister.'], ['Trim scorched leaves', 'Remove fully brown leaves; partly brown ones can stay.']]);
+  }
+  return R(soil === 'wet' ? 'Root stress from wet soil' : 'Leaf scorch or leaf spot', 'possible',
+    `Brown edges on soil that is not dry can come from waterlogged roots, salt build-up or an early fungal infection.`,
+    [soil === 'wet' ? ['Let the soil dry out', 'Skip watering until the top 3 cm are dry; check drainage holes.'] : waterAct, ['Flush the soil', 'Once a month, water slowly until it drains freely to wash out fertiliser salts.'], ['Watch new leaves', 'If new growth stays green, the problem is under control. Rescan in a week.']]);
+}
+
+/* ---------------- render result ---------------- */
+const DAYN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function computeAndRender(){
+  if (!state.analysis) return;
+  const a = state.analysis;
+  const tmaxPeak = state.wx ? Math.max(...state.wx.days.slice(0,7).map(d => d.tmax)) : 20;
+  const d = diagnose(tmaxPeak);
+  // score ring
+  const s = a.coverage < 8 ? null : a.score;
+  $('#scoreVal').textContent = s == null ? '?' : s;
+  const col = s == null ? '#c9d2c7' : s >= 80 ? '#2fb465' : s >= 55 ? '#e8901a' : '#c8452d';
+  const fg = $('#ringFg'); fg.style.stroke = col;
+  requestAnimationFrame(() => { fg.style.strokeDashoffset = String(301.6 * (1 - (s == null ? 0 : s) / 100)); });
+  const pill = $('#confPill');
+  pill.className = 'pill ' + d.conf;
+  pill.textContent = d.conf === 'likely' ? 'Likely' : d.conf === 'possible' ? 'Possible' : 'Low confidence';
+  $('#diagTitle').textContent = d.title;
+  const pl = PLANTS.find(x => x.id === state.answers.plant), wh = WHERE.find(x => x.id === state.answers.where);
+  $('#diagPlant').textContent = `${pl.name} · ${wh.name}${state.sampleName ? ' · sample photo' : ''}`;
+  $('#diagText').textContent = d.text;
+  $('#evidence').innerHTML = `<b>What grAIn measured:</b> ${esc(d.evidence)}`;
+  $('#actions').innerHTML = d.actions.slice(0,3).map(([t,x],i) => `<li><span class="num">${i+1}</span><div><b>${esc(t)}</b><span>${esc(x)}</span></div></li>`).join('');
+
+  // location line
+  const loc = state.wx ? state.wx.loc : state.loc;
+  $('#locText').innerHTML = loc ? `<b>${esc(loc.name)}</b>${state.locNote && state.wx && state.wx.source === 'live' ? ' <span class="muted">· ' + esc(state.locNote) + '</span>' : ''}` : 'Locating…';
+  if (!state.wx){
+    $('#daysWrap').innerHTML = '<div class="busy"><span class="spin"></span>Loading the forecast…</div>';
+    $('#saveBig').textContent = '–'; $('#saveSub').textContent = 'Waiting for the forecast…';
+    $('#howBody').innerHTML = howHTML(null);
+    ensureWeather();
+    return;
+  }
+  const badge = $('#srcBadge');
+  if (state.wx.source === 'live'){ badge.className = 'src live'; badge.textContent = 'Live forecast · ' + time(state.wx.fetched); }
+  else if (state.wx.source === 'cache'){ badge.className = 'src cache'; badge.textContent = 'Offline · cached forecast from ' + dateTime(state.wx.fetched); }
+  else { badge.className = 'src sample'; badge.textContent = 'Offline sample week (no connection)'; }
+  if (state.wx.source === 'sample') $('#locText').innerHTML = '<b>Sample week</b> <span class="muted">· not real weather</span>';
+
+  const P = plan();
+  const indoor = !P.w.outdoor;
+  $('#daysWrap').innerHTML = `<div class="days">${P.days.map((x,i) => {
+    const dt = new Date(x.date + 'T12:00:00');
+    const lbl = i === 0 ? 'Today' : i === 1 ? 'Tmrw' : DAYN[dt.getDay()];
+    let act;
+    if (x.action === 'water') act = `<span class="act w">Water ${fmtL(x.litres)}</span>`;
+    else if (x.action === 'rain') act = `<span class="act s">Skip – rain</span>`;
+    else if (x.action === 'rain-next') act = `<span class="act s">Skip – rain tomorrow</span>`;
+    else act = `<span class="act s">Skip – soil still moist</span>`;
+    return `<div class="day${x.action === 'water' ? ' water' : ''}"><div class="d"><b>${lbl}</b><span>${dt.getDate()} ${dt.toLocaleString('en',{month:'short'})}</span></div>
+      <div class="wx"><i title="Max temperature">${sunIco}${Math.round(x.tmax)}°</i><i title="Rain">${dropIco}${x.rain.toFixed(1)} mm${x.prob ? ' · ' + Math.round(x.prob) + '%' : ''}</i>${indoor ? '<i class="muted">indoors</i>' : ''}</div>${act}</div>`;
+  }).join('')}</div>
+  <p class="hint">Water need = ET0 × Kc${indoor ? ' × ' + INDOOR_F + ' (indoors, rain ignored)' : ' − 0.8 × rain'}. grAIn waters when the soil has lost ${P.raw.toFixed(1)} mm${P.sz.area < 1 ? ' (' + fmtL(P.raw * P.sz.area) + ' for this pot)' : ''}.</p>`;
+
+  const saved = Math.max(0, P.baseline - P.total), pctS = P.baseline > 0 ? Math.round(100 * saved / P.baseline) : 0;
+  $('#saveBig').textContent = `${fmtL(saved)} (${pctS} %)`;
+  $('#saveSub').textContent = P.total > P.baseline ? 'This week your plant needs a deep refill – no savings vs the timer.' : `vs a fixed timer watering every day, rain or not`;
+  $('#cmpSmart').textContent = fmtL(P.total); $('#cmpBase').textContent = fmtL(P.baseline);
+  const mx = Math.max(P.total, P.baseline) || 1;
+  requestAnimationFrame(() => { $('#barSmart').style.width = (100 * P.total / mx) + '%'; $('#barBase').style.width = (100 * P.baseline / mx) + '%'; });
+  $('#howBody').innerHTML = howHTML(P);
+  updateShare(d, P, saved, pctS);
+}
+const fmtL = l => l >= 10 ? Math.round(l) + ' L' : l >= 1 ? l.toFixed(1) + ' L' : l > 0 ? Math.max(10, Math.round(l * 100) * 10) + ' mL' : '0 L';
+const time = t => new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+const dateTime = t => new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const sunIco = '<svg width="13" height="13" viewBox="0 0 24 24" fill="#e8901a"><circle cx="12" cy="12" r="5"/></svg>';
+const dropIco = '<svg width="12" height="12" viewBox="0 0 24 24" fill="#2a7fd4"><path d="M12 2.5s7 7.6 7 12.5a7 7 0 01-14 0c0-4.9 7-12.5 7-12.5z"/></svg>';
+
+function howHTML(P){
+  const cur = state.answers.plant;
+  const src = !state.wx ? 'loading' : state.wx.source === 'live' ? 'Open-Meteo live forecast (ET0 = FAO-56 Penman–Monteith reference evapotranspiration)' : state.wx.source === 'cache' ? 'last Open-Meteo forecast saved on this phone' : 'built-in sample week (no connection)';
+  return `<p style="margin-top:0"><b>1 · Photo.</b> The photo is shrunk to 256 px and every pixel is converted to HSV. Green hue 64–175° = healthy; yellow hue 40–64° (saturated, bright) = chlorosis; orange-brown hue 8–40° (darker) = dead tissue; grey, dark or very pale pixels = background. Yellow/brown areas only count when they are mostly surrounded by green, so soil and pots are ignored. Greenness ExG = 2g − r − b on normalised colour.</p>
+  <p><b>2 · Health score.</b> damage = yellow % + 2 × brown %; score = 100 − 70 × (1 − e<sup>−damage/15</sup>) − 3 per distinct brown lesion (max 15).</p>
+  <p><b>3 · Water need (FAO-56).</b></p>
+  <code>ETc  = ET0 × Kc${P && !P.w.outdoor ? ' × ' + INDOOR_F + ' (indoors)' : ''}
+rain = 0.8 × precipitation  (outdoor only)
+deficit(day) = deficit(day−1) + ETc − rain  (≥ 0)
+water when deficit ≥ threshold, then refill:
+litres = deficit (mm) × area (m²)</code>
+  <table><tr><th>Plant</th><th>Kc</th><th>Threshold*</th></tr>${PLANTS.map(p => `<tr class="${p.id === cur ? 'cur' : ''}"><td>${p.name}</td><td>${p.kc.toFixed(2)}</td><td>${p.raw} mm</td></tr>`).join('')}</table>
+  <p class="hint" style="margin-top:0">*for a large pot; small pot × 0.6, medium × 0.8, garden bed × 1.3. Pot areas: small 0.05 m², medium 0.1 m², large 0.2 m². Starting deficit from your finger test (dry = full threshold, slightly moist = half, wet = 0). If rain is forecast tomorrow (≥ 60 %) grAIn can wait one day.</p>
+  ${P ? `<p><b>Your inputs:</b> Kc ${P.p.kc.toFixed(2)}, threshold ${P.raw.toFixed(1)} mm, area ${P.sz.area} m². Weekly ET0 ${P.days.reduce((s,d) => s + d.et0, 0).toFixed(1)} mm, need ${P.days.reduce((s,d) => s + d.etc, 0).toFixed(1)} mm, effective rain ${P.days.reduce((s,d) => s + d.eff, 0).toFixed(1)} mm.</p>
+  <p><b>Baseline:</b> a fixed timer that gives every day the dose of the week's highest-need day, whatever the rain, starting from the same soil moisture (${fmtL(P.baseline)} this week).</p>` : ''}
+  <p style="margin-bottom:0"><b>Weather source:</b> ${src}.</p>`;
+}
+
+/* ---------------- share ---------------- */
+let shareData = null;
+function updateShare(d, P, saved, pct){
+  const pl = PLANTS.find(x => x.id === state.answers.plant).name;
+  const waterDays = P.days.filter(x => x.action === 'water').length;
+  shareData = { title:'grAIn plant check',
+    text:`My ${pl.toLowerCase()} on grAIn: ${d.title} (health ${state.analysis.coverage < 8 ? '?' : state.analysis.score}/100). Watering ${waterDays}× this week, ${fmtL(P.total)} total – ${fmtL(saved)} (${pct} %) less than a fixed timer.`,
+    url: location.href.split('#')[0] };
+}
+$('#shareBtn').addEventListener('click', async () => {
+  if (!navigator.share || !shareData) return;
+  try { await navigator.share(shareData); } catch(e){ /* user cancelled */ }
+});
+
+})();
+</script>
+</body>
+</html>

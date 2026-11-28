@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Presenter · grAIn</title>
+<style>
+:root{--bg:#0b120e;--fg:#f2efe6;--dim:#9db3a5;--line:#24412f;--ok:#5fd38d;--warn:#f2a33a;--bad:#ff6b5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Plus Jakarta Sans",system-ui,sans-serif;padding:20px 26px;display:flex;flex-direction:column;gap:14px;height:100vh}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.who{font-size:30px;font-weight:700}.who small{display:block;font-size:16px;color:var(--dim);font-weight:500;margin-top:4px}
+.clock{font-size:58px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.target{font-size:16px;color:var(--dim);text-align:right}
+.note{font-size:26px;line-height:1.5;flex:1;overflow:auto;border-top:1px solid var(--line);padding-top:14px}
+.note i{color:var(--warn);font-style:normal}
+.next{font-size:17px;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.bar{display:flex;gap:4px}.bar span{flex:1;height:6px;border-radius:3px;background:var(--line)}.bar span.d{background:var(--ok)}
+button{font:inherit;background:#15201a;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-size:16px;cursor:pointer}
+.empty{color:var(--dim);font-size:20px}
+</style></head><body>
+<div class="top"><div class="who" id="who">Waiting for the deck…<small>Open the deck, click to start, then press P.</small></div><div><div class="clock" id="clock">0:00</div><div class="target" id="target"></div></div></div>
+<div class="bar" id="bar"></div>
+<div class="note" id="note"><span class="empty">Speaker notes appear here.</span></div>
+<div class="next" id="next"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button onclick="cmd('prev')">← Back</button><button onclick="cmd('next')">Next →</button><button onclick="cmd('reset')">Reset timer</button><span class="target" style="align-self:center;text-align:left">Arrow keys work here too · <i style="color:var(--warn);font-style:normal">[yellow]</i> = action, not spoken · limit 15:00 + 5:00 Q&amp;A</span></div>
+<script src="notes.js"></script>
+<script>
+let D=null;
+function cmd(c){if(opener&&!opener.closed)opener.postMessage({type:'cmd',cmd:c},'*')}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key)){e.preventDefault();cmd('next')}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();cmd('prev')}});
+addEventListener('message',e=>{if(e.data&&e.data.type==='sync'){D=e.data.data;draw()}});
+addEventListener('storage',e=>{if(e.key==='grain-sync'){try{D=JSON.parse(e.newValue)}catch(x){}draw()}});
+try{D=JSON.parse(localStorage.getItem('grain-sync'))}catch(e){}
+const fmt=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function draw(){if(!D)return;const n=NOTES[D.i]||{};
+  document.getElementById('who').innerHTML=`${D.who||''}<small>Slide ${D.i+1}/${D.n} · ${n.title||''} · step ${D.st}/${D.steps}</small>`;
+  document.getElementById('note').innerHTML=(n.say||'<span class="empty">No notes.</span>').replace(/\[(.*?)\]/g,'<i>[$1]</i>');
+  const nx=NOTES[D.i+1];document.getElementById('next').textContent=nx?`Next: ${nx.title} (${nx.who})`:'Last slide';
+  document.getElementById('bar').innerHTML=Array.from({length:D.n},(_,k)=>`<span class="${k<=D.i?'d':''}"></span>`).join('');
+  tick()}
+function tick(){if(!D)return;const s=D.t0?(Date.now()-D.t0)/1000:0;const n=NOTES[D.i]||{};const end=n.t||900;const c=document.getElementById('clock');
+  c.textContent=fmt(s);c.style.color=s>840?'var(--bad)':s>end+15?'var(--warn)':'var(--fg)';
+  document.getElementById('target').textContent=D.t0?`Finish this slide by ${fmt(end)} · whole pitch ≈ 11:00 · hard stop 15:00`:'Timer starts at the first →'}
+setInterval(tick,500);draw();
+</script></body></html>
