@@ -426,13 +426,26 @@ tr.cur td{color:var(--on-green);font-weight:800}
 .toast{position:fixed;left:50%;bottom:calc(var(--tabh) + var(--sab) + 18px);transform:translate(-50%,12px);background:#14241a;color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease);z-index:70;max-width:calc(100% - 32px);box-shadow:var(--shadow-lg)}
 @media (prefers-color-scheme:dark){ .toast{background:#e7efe9;color:#14241a} }
 .toast.show{opacity:1;transform:translate(-50%,0)}
-body.nobar .toast{bottom:calc(var(--sab) + 96px)}
-@media (min-width:560px){ .toast{bottom:calc(var(--tabh) + 42px)} body.nobar .toast{bottom:120px} }
+body.nobar .toast{bottom:calc(var(--sab) + 18px)}
+body.hascta .toast{bottom:calc(var(--sab) + 96px)}
+.toast.top{top:calc(var(--sat) + 70px);bottom:auto!important;transform:translate(-50%,-12px)}
+.toast.top.show{transform:translate(-50%,0)}
+@media (min-width:560px){ .toast{bottom:calc(var(--tabh) + 42px)} body.nobar .toast{bottom:42px} body.hascta .toast{bottom:120px} }
 .busy{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink-2);font-size:14px;padding:20px 0}
 .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--soft-green);border-top-color:var(--green);animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 .in-deck .rem{display:none}
 
+/* short screens (e.g. the deck's phone frame): keep all three scan buttons above the tab bar */
+@media (max-height:700px){
+  #s-scan .hero{height:118px;margin:0 0 12px;border-radius:20px}
+  #s-scan .hero > svg{top:2px;transform:scale(.66);transform-origin:50% 0}
+  #s-scan .hero .tag{display:none}
+  #s-scan h1{font-size:24px}
+  #s-scan .lead{font-size:14px;margin:4px 0 12px}
+  #s-scan .btn{min-height:48px;font-size:16px}
+  #s-scan .btn + .btn{margin-top:8px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
 }
@@ -738,10 +751,19 @@ const daysBetween = (a, b) => Math.round((Date.parse(b + 'T12:00:00') - Date.par
 const shortDate = s => new Date(s + 'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 const dayName = s => { const n = daysBetween(todayStr(), s); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : new Date(s + 'T12:00:00').toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short'}); };
 const TARIFF = 2.5;   // € per m³ – Madrid domestic tariff ≈ Spanish average, rounded estimate
+// Spain = mainland + Balearics, or Canary Islands (by coordinates, so GPS locations work too)
+const inSpain = l => !!l && typeof l.lat === 'number' && ((l.lat >= 35.9 && l.lat <= 43.9 && l.lon >= -9.4 && l.lon <= 4.4) || (l.lat >= 27.5 && l.lat <= 29.5 && l.lon >= -18.3 && l.lon <= -13.3));
 const tariffNote = () => {
-  const name = ((state.wx && state.wx.source !== 'sample' ? state.wx.loc : state.loc) || {}).name || '';
-  return /^madrid\b/i.test(name) ? `€ at the Madrid tariff of about €${TARIFF.toFixed(2)}/m³ (estimate).` : `€ at about €${TARIFF.toFixed(2)}/m³, Spanish average (estimate).`;
+  const loc = (state.wx && state.wx.source !== 'sample' ? state.wx.loc : state.loc) || MADRID;
+  const t = `€${TARIFF.toFixed(2)}/m³`;
+  if (/^madrid\b/i.test(loc.name || '') && inSpain(loc)) return `€ at the Madrid tariff of about ${t} (estimate).`;
+  if (inSpain(loc)) return `€ at about ${t}, Spanish average (estimate).`;
+  return `€ at about ${t} (estimate, local prices vary).`;
 };
+// relative day inside a sentence: "today", "tomorrow", "on Tue 1 Dec"
+const relDay = s => { const n = daysBetween(todayStr(), s); return n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'on ' + new Date(s + 'T12:00:00').toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short'}); };
+const joinAnd = a => a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const cap = t => t ? t[0].toUpperCase() + t.slice(1) : t;
 
 /* ---------------- icons & illustrations ---------------- */
 const I = {
@@ -795,9 +817,9 @@ const CARE = {
 
 /* ---------------- toast & sheets ---------------- */
 let toastT;
-function toast(msg){
-  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
+function toast(msg, opts = {}){
+  const t = $('#toast'); t.textContent = msg; t.classList.toggle('top', !!opts.top); t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), opts.ms || 2600);
 }
 let openSheetEl = null, sheetReturn = null;
 function openSheet(id){
@@ -910,6 +932,7 @@ function show(id, mode){
   $('#hdrSpacer').hidden = root || share;
   $('#tabbar').classList.toggle('hide', NOBAR.has(id));
   document.body.classList.toggle('nobar', NOBAR.has(id));
+  document.body.classList.toggle('hascta', id === 's-check');
   $('#footer').hidden = !NOBAR.has(id);
   $$('#tabbar [data-tab]').forEach(b => { if (b.dataset.tab === curTab) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
   window.scrollTo(0,0);
@@ -1120,7 +1143,9 @@ function renderSize(){
 function resetAnswers(presetPlant){
   state.answers = {};
   const re = state.rescanId && garden.get(state.rescanId);
-  if (re){ state.answers.plant = re.plant; state.answers.where = re.where; state.answers.size = re.size; }
+  // a sample of another plant type is not a re-scan of this plant: the sample's plant wins
+  if (re && presetPlant && presetPlant !== re.plant){ state.rescanId = null; state.answers.plant = presetPlant; }
+  else if (re){ state.answers.plant = re.plant; state.answers.where = re.where; state.answers.size = re.size; }
   else if (presetPlant) state.answers.plant = presetPlant;
   chipGroup('plant', PLANTS); chipGroup('where', WHERE); chipGroup('soil', SOIL); renderSize();
   $$('.q').forEach(q => q.classList.remove('missing'));
@@ -1327,7 +1352,7 @@ function planFor(c, start, days, opts = {}){
       action = 'water'; total += litres; deficit -= mm;
     }
     else if (frost) action = 'frost';
-    else if (c.w.outdoor && eff >= etc && d.rain >= 0.5) action = 'rain';
+    else if (c.w.outdoor && eff >= etc && (d.prob >= 60 || d.rain >= 3)) action = 'rain';
     else action = 'moist';
     out.push({...d, etc, eff, action, litres, deficit});
   });
@@ -1574,16 +1599,27 @@ litres = deficit (mm) × area (m²)</code>
 }
 
 /* ---------------- Today ---------------- */
+const REASON = {
+  frost: ['Skip today – frost risk', 'Watering before a frost can harm the roots, so grAIn waits.'],
+  rain:  ['Skip today – rain is coming', 'The rain will water your outdoor plants for free.'],
+  moist: ['No watering needed', 'The soil still holds enough water.']
+};
 function todayItem(pl){
   const P = plantToday(pl); if (!P) return {pl, P:null, kind:'wait', litres:0};
   const d0 = P.days[0];
   if (!d0) return {pl, P, kind:'wait', litres:0};
   return {pl, P, kind:d0.action, litres:d0.litres};
 }
+// streak = consecutive days on which every due watering was done.
+// 1 = all done, 0 = something was due and not done; days with nothing due are not stored (neutral).
+// Today only counts once it is complete; an unfinished today does not break the streak yet.
 function streakDays(){
   const m = store.get('grain.days') || {};
-  let n = 0, k = m[todayStr()] ? 0 : 1;
-  while (m[todayStr(-k)]){ n++; k++; }
+  let n = m[todayStr()] === 1 ? 1 : 0;
+  for (let k = 1; k <= 120; k++){
+    const v = m[todayStr(-k)];
+    if (v === 1) n++; else if (v === 0) break;
+  }
   return n;
 }
 function updateBadge(){
@@ -1613,12 +1649,16 @@ function renderToday(){
   const doneN = due.filter(i => i.kind === 'done').length;
   const left = due.filter(i => i.kind === 'water');
   const leftL = left.reduce((s,i) => s + i.litres, 0);
-  { // today counts for the streak only while nothing is left to water (Undo removes it again)
+  { // today's streak state (Undo sets it back to "not done")
     const m = store.get('grain.days') || {};
-    if (!left.length) m[todayStr()] = 1; else delete m[todayStr()];
+    if (!due.length) delete m[todayStr()]; else m[todayStr()] = left.length ? 0 : 1;
     store.set('grain.days', m);
   }
   const streak = streakDays();
+  // when nothing is due, the headline gives the most common reason across the plants
+  const cnt = {frost:0, rain:0, moist:0};
+  items.forEach(i => { if (i.kind === 'frost') cnt.frost++; else if (i.kind === 'rain' || i.kind === 'rain-next') cnt.rain++; else cnt.moist++; });
+  const reason = cnt.frost >= cnt.rain && cnt.frost >= cnt.moist && cnt.frost ? 'frost' : cnt.rain >= cnt.moist && cnt.rain ? 'rain' : 'moist';
   let weekSaved = 0;
   list.forEach(pl => { const W = plantWeek(pl); if (W) weekSaved += Math.max(0, W.baseline - W.total); });
   const monthSaved = weekSaved * 30 / 7;
@@ -1630,8 +1670,8 @@ function renderToday(){
     <div class="card prog">
       <div class="ring" style="width:84px;height:84px">${ringSVG('tRing', 84)}<div class="val"><div><b>${due.length ? doneN + '/' + due.length : '✓'}</b><span>${due.length ? 'done' : 'all ok'}</span></div></div></div>
       <div style="min-width:0;flex:1">
-        <h2 style="font-size:18px">${due.length ? `${doneN} of ${due.length} plant${due.length > 1 ? 's' : ''} done` : 'No watering needed today'}</h2>
-        <p class="muted" style="margin:2px 0 8px">${left.length ? `${fmtL(leftL)} still to give today` : due.length ? 'All of today’s watering is done.' : 'The soil still holds enough water.'}</p>
+        <h2 style="font-size:18px">${due.length ? `${doneN} of ${due.length} plant${due.length > 1 ? 's' : ''} done` : REASON[reason][0]}</h2>
+        <p class="muted" style="margin:2px 0 8px">${left.length ? `${fmtL(leftL)} still to give today` : due.length ? 'All of today’s watering is done.' : REASON[reason][1]}</p>
         <span class="streak">${I.flame(14)}${streak ? `${streak}-day streak` : 'Start a streak today'}</span>
       </div>
     </div>
@@ -1862,19 +1902,21 @@ function renderWeather(){
   const tmax = Math.max(...d.map(x => x.tmax));
   const hasMin = d.every(x => typeof x.tmin === 'number' && 'tmin' in x);
   const tmin = hasMin ? Math.min(...d.map(x => x.tmin)) : null;
-  const names = arr => arr.map(x => dayName(x.date)).join(', ');
+  const when = arr => joinAnd(arr.map(x => relDay(x.date)));
   const rainD = d.filter(x => x.prob >= 60 || x.rain >= 3), frostD = hasMin ? d.filter(x => x.tmin <= 2) : [], hotD = d.filter(x => x.tmax >= 30);
   const wxBits = [];
-  if (hotD.length) wxBits.push(`hot (up to ${Math.round(tmax)} °C)`);
-  if (rainD.length) wxBits.push(`rain on ${names(rainD)}`);
-  if (frostD.length) wxBits.push(`frost risk on ${names(frostD)}`);
-  let sum = wxBits.length ? 'This week: ' + wxBits.join('; ') + '. ' : `Dry, ${tmax >= 25 ? 'warm' : 'mild'} week: plants lose about ${et.toFixed(1)} mm (ET0). `;
+  if (hotD.length) wxBits.push(`hot ${when(hotD)} (up to ${Math.round(tmax)} °C)`);
+  if (rainD.length) wxBits.push(`rain ${when(rainD)}`);
+  if (frostD.length) wxBits.push(`frost risk ${when(frostD)}`);
+  let sum = wxBits.length ? cap(wxBits.join('; ')) + '. ' : `Dry, ${tmax >= 25 ? 'warm' : 'mild'} week: plants lose about ${et.toFixed(1)} mm (ET0). `;
   const glist = garden.list();
   if (glist.length){
     let waterings = 0, litres = 0, plantsW = 0, skips = 0;
     glist.forEach(pl => { const P = plantToday(pl); if (!P) return; const w = P.days.filter(x => x.action === 'water'); waterings += w.length; litres += w.reduce((a,x) => a + x.litres, 0); if (w.length) plantsW++; skips += P.days.filter(x => x.action === 'rain-next' || x.action === 'frost').length; });
-    sum += waterings ? `grAIn plans ${waterings} watering${waterings > 1 ? 's' : ''} for ${plantsW} of your ${glist.length} plant${glist.length > 1 ? 's' : ''} (${fmtL(litres)} in total)` : `None of your ${glist.length} plant${glist.length > 1 ? 's needs' : ' needs'} watering this week`;
-    sum += skips ? `, and postpones ${skips} watering${skips > 1 ? 's' : ''} because of rain or frost.` : '.';
+    const n = glist.length, yours = n === 1 ? 'your plant' : `your ${n} plants`;
+    const post = skips ? `grAIn postponed ${skips} watering${skips > 1 ? 's' : ''} because of rain or frost` : '';
+    if (waterings) sum += `grAIn plans ${waterings} watering${waterings > 1 ? 's' : ''} for ${n === 1 ? 'your plant' : `${plantsW} of your ${n} plants`} (${fmtL(litres)} in total)${post ? '; ' + post.replace('grAIn ', 'it ') : ''}.`;
+    else sum += `${n === 1 ? 'Your plant needs' : `None of your ${n} plants needs`} watering this week${post ? '; ' + post : ''}.`;
   } else sum += 'Save a plant to see how many waterings it needs this week.';
   const alerts = [];
   const hot = d.filter(x => x.tmax >= 32);
@@ -2049,7 +2091,7 @@ function onbFinish(){
   const h = document.querySelector('.screen.active h1'); if (h) try { h.focus({preventScroll:true}); } catch(e){}
 }
 $('#onbNext').addEventListener('click', () => { buzz(); if (onbI < 2) onbShow(onbI + 1); else onbFinish(); });
-$('#onbSkip').addEventListener('click', () => { onbFinish(); if (state.locNote === 'default') toast('Using Madrid – you can change it later in Weather'); });
+$('#onbSkip').addEventListener('click', () => { onbFinish(); if (state.locNote === 'default') toast('Using Madrid – you can change it later', {top:true, ms:3000}); });
 citySearch($('#onbCity'), $('#onbResults'), loc => { setLocation(loc); $('#onbLoc').textContent = 'Current: ' + loc.name; toast('Location set to ' + loc.name); });
 $('#onbGps').hidden = !CAN_GEO;
 $('#onbGps').addEventListener('click', async () => {

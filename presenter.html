@@ -36,6 +36,6 @@ function draw(){if(!D)return;const n=NOTES[D.i]||{};
   tick()}
 function tick(){if(!D)return;const s=D.t0?(Date.now()-D.t0)/1000:0;const n=NOTES[D.i]||{};const end=n.t||900;const c=document.getElementById('clock');
   c.textContent=fmt(s);c.style.color=s>840?'var(--bad)':s>end+15?'var(--warn)':'var(--fg)';
-  document.getElementById('target').textContent=D.t0?`Finish this slide by ${fmt(end)} · whole pitch ≈ 12:10 · hard stop 15:00`:'Timer starts at the first →'}
+  document.getElementById('target').textContent=D.t0?`Finish this slide by ${fmt(end)} · whole pitch ≈ 12:40 · hard stop 15:00`:'Timer starts at the first →'}
 setInterval(tick,500);draw();
 </script></body></html>
